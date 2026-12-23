@@ -550,43 +550,6 @@ html:not(.js) .panel-close { display: none; }
     .row-link:hover .ico { transform: translateX(10px); }
 }
 
-.brief {
-    display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--m);
-    margin-top: clamp(56px, 7vw, 104px); padding: clamp(24px, 4vw, 60px);
-    border-radius: calc(var(--r) * 1.4); background: var(--white);
-}
-.brief-title { grid-column: 1 / 5; font-size: clamp(24px, 2.4vw, 38px); line-height: 1.02; }
-.chips, .fields, .brief-actions, .brief-fallback { grid-column: 5 / -1; }
-.chips { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.chips legend { float: left; width: 100%; padding: 0; margin-bottom: 14px; font-size: var(--s-small); font-weight: 700; }
-.chip { position: relative; cursor: pointer; }
-.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.chip span {
-    display: block; padding: 11px 18px; border: 2px solid var(--brown); border-radius: 999px;
-    font-size: var(--s-ui); font-weight: 800;
-    transition: background-color 0.15s ease, color 0.15s ease, transform 0.16s var(--ease-out);
-}
-.chip input:checked + span { background: var(--brown); color: var(--butter); }
-.chip input:focus-visible + span { outline: 3px solid var(--brown); outline-offset: 3px; }
-.chip:active span { transform: scale(0.97); }
-.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.field { display: grid; gap: 8px; }
-.field--wide { grid-column: 1 / -1; }
-.field label { font-size: var(--s-small); font-weight: 800; }
-.field input, .field textarea {
-    width: 100%; padding: 15px 18px; border: 2px solid transparent; border-radius: 16px;
-    background: var(--tint); font-size: 16px; transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-.field textarea { resize: vertical; min-height: 140px; }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--brown); background: var(--white); }
-.field.is-invalid input, .field.is-invalid textarea { border-color: #B3261E; }
-.brief-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.brief-status { font-size: var(--s-ui); font-weight: 800; }
-.brief-status.is-error { color: #B3261E; }
-.brief-fallback { display: grid; gap: 12px; padding: 20px; border-radius: 16px; background: var(--butter); }
-.brief-fallback[hidden] { display: none; }
-.brief-fallback-links { display: flex; flex-wrap: wrap; gap: 24px; }
-.link { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
 
 /* ---------- Pie ---------- */
 
@@ -639,7 +602,6 @@ html:not(.js) .panel-close { display: none; }
     .split--flip .split-art { order: 2; }
     .split-art { max-width: 620px; width: 100%; }
     .portrait { max-width: 480px; width: 90%; margin-inline: auto; }
-    .brief-title, .chips, .fields, .brief-actions, .brief-fallback { grid-column: 1 / -1; }
 }
 
 /* ---------- Teléfono ---------- */
@@ -660,7 +622,6 @@ html:not(.js) .panel-close { display: none; }
     .deck-head h3 .num { display: none; }
     .slide .shot-btn img { height: clamp(200px, 36svh, 320px); }
     .bubble { left: -10px; }
-    .fields { grid-template-columns: 1fr; }
     .row-link { font-size: 5.8vw; }
     .lb-stage { inset: 68px 8px 84px; }
     .lb-prev, .lb-next { top: auto; bottom: 14px; translate: none; }

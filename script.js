@@ -24,7 +24,7 @@
     }
 
     document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[href^="#"]:not([data-fallback-mail]):not([data-fallback-wa])');
+        const a = e.target.closest('a[href^="#"]');
         const target = a && a.hash && document.getElementById(a.hash.slice(1));
         if (!target) return;
         e.preventDefault();
@@ -711,79 +711,4 @@
         const btn = e.target.closest('[data-zoom]');
         if (btn) openLb(btn);
     });
-
-    /* ---------- Consulta ---------- */
-
-    const form = $('#brief');
-    if (form) {
-        const status = $('[data-status]', form);
-        const submit = $('[data-submit]', form);
-        const fallback = $('[data-fallback]', form);
-        const mailLink = $('[data-fallback-mail]', form);
-        const waLink = $('[data-fallback-wa]', form);
-        const email = 'violetapia2203@gmail.com';
-        const wa = '5491169807819';
-
-        const setStatus = (text, error) => {
-            status.textContent = text;
-            status.classList.toggle('is-error', Boolean(error));
-        };
-
-        $$('input, textarea', form).forEach((el) => {
-            el.addEventListener('input', () => el.closest('.field')?.classList.remove('is-invalid'));
-        });
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            fallback.hidden = true;
-            setStatus('');
-
-            const name = form.elements.name.value.trim();
-            const from = form.elements.email.value.trim();
-            const text = form.elements.message.value.trim();
-            const invalid = [];
-            if (!name) invalid.push(form.elements.name);
-            if (!form.elements.email.validity.valid || !from) invalid.push(form.elements.email);
-            if (!text) invalid.push(form.elements.message);
-
-            $$('.field', form).forEach((f) => f.classList.remove('is-invalid'));
-            if (invalid.length) {
-                invalid.forEach((el) => el.closest('.field').classList.add('is-invalid'));
-                invalid[0].focus();
-                setStatus('Completá tu nombre, un email válido y tu consulta.', true);
-                return;
-            }
-
-            const services = $$('input[name="service"]:checked', form).map((i) => i.value);
-            const message = (services.length ? `Servicios: ${services.join(', ')}\n\n` : '') + text;
-
-            submit.disabled = true;
-            setStatus('Enviando…');
-
-            try {
-                const ctrl = new AbortController();
-                const timer = setTimeout(() => ctrl.abort(), 9000);
-                const res = await fetch('/api/contact', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, email: from, message }),
-                    signal: ctrl.signal
-                });
-                clearTimeout(timer);
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok || !data.success) throw new Error('send-failed');
-
-                form.reset();
-                setStatus(`Recibido. Te respondo a ${from}.`);
-            } catch (err) {
-                const body = `Hola Violeta, soy ${name} (${from}).\n\n${message}`;
-                mailLink.href = `mailto:${email}?subject=${encodeURIComponent('Consulta desde el portfolio')}&body=${encodeURIComponent(body)}`;
-                waLink.href = `https://wa.me/${wa}?text=${encodeURIComponent(body)}`;
-                fallback.hidden = false;
-                setStatus('No se pudo enviar desde acá.', true);
-            } finally {
-                submit.disabled = false;
-            }
-        });
-    }
 })();
