@@ -525,9 +525,14 @@ html:not(.js) .panel-close { display: none; }
 @keyframes typing { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-6px); } }
 
 .grad {
-    width: fit-content; max-width: 100%; padding: 10px 20px; border-radius: 999px;
-    background: var(--white); font-size: var(--s-ui); font-weight: 700; line-height: 1.4;
+    display: grid; grid-template-columns: auto auto; justify-content: start; align-content: center;
+    width: fit-content; max-width: 100%; min-height: 76px; padding: 12px 26px 12px 20px; border-radius: 16px;
+    background: var(--white); font-size: var(--s-ui); line-height: 1.4;
 }
+.grad strong, .grad span { grid-column: 2; }
+.grad strong { font-weight: 800; }
+.grad span { font-weight: 500; }
+.grad img { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: 56px; height: 56px; margin-right: 16px; }
 
 /* Contacto */
 .contact h2 { color: var(--brown); }
