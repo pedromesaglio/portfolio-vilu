@@ -321,6 +321,9 @@ html:not(.js) .panel-close { display: none; }
 .sheet--orange .facts dt { opacity: 1; }
 /* nombre de marca: respeta las mayúsculas de "IA" */
 .brand-case { text-transform: none; }
+/* Título con el logotipo original de la marca (su propia tipografía), no con la del portfolio */
+.logotype { line-height: 0; }
+.logotype img { display: block; width: min(100%, 34rem); height: auto; }
 /* el logo tiene que leerse entero: la mascota baja un poco */
 #secretaria .art--b { top: 45%; }
 
