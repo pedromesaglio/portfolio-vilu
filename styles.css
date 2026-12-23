@@ -425,6 +425,11 @@ html:not(.js) .panel-close { display: none; }
     #salamanca .art--a { left: 0; }
 }
 #salamanca .art--c { aspect-ratio: 1754 / 1106; width: 60%; }
+/* b•kina: la mesa de la feria, la tienda online y el video del abanico adelante */
+#bkina .split-art { aspect-ratio: 1 / 1.02; }
+#bkina .art--a { width: 76%; border: 8px solid var(--white); }
+#bkina .art--b { right: -2%; top: 40%; width: 68%; aspect-ratio: 1600 / 864; rotate: 4deg; }
+#bkina .art--c { left: 1%; width: 70%; aspect-ratio: 16 / 9; }
 /* Museo: el mockup de la plaza adelante, con el recorrido y la fachada detrás */
 #mnba .art--a { left: -3%; top: 11%; width: 48%; aspect-ratio: 700 / 1138; rotate: -3deg; border: 8px solid var(--white); z-index: 3; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.42); }
 #mnba .art--b { right: 0; top: 0; width: 56%; aspect-ratio: 830 / 582; rotate: 2.5deg; border: 8px solid var(--white); }
@@ -448,7 +453,7 @@ html:not(.js) .panel-close { display: none; }
 
 .split-art { position: relative; aspect-ratio: 1 / 1; }
 .art { position: absolute; overflow: hidden; border-radius: var(--r); background: var(--tint); box-shadow: 0 22px 46px rgba(66, 37, 29, 0.2); }
-.art img { width: 100%; height: 100%; object-fit: cover; }
+.art img, .art video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .art--a { left: 0; top: 0; width: 78%; aspect-ratio: 4 / 3; rotate: -4deg; }
 .art--b { right: 0; top: 36%; width: 64%; aspect-ratio: 4 / 3; rotate: 5deg; border: 8px solid var(--white); }
 .art--c { left: 6%; bottom: 0; width: 52%; aspect-ratio: 4 / 3; rotate: -2deg; border: 8px solid var(--white); }

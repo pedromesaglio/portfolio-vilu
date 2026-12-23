@@ -467,6 +467,16 @@
         scroller.addEventListener('dragstart', (e) => e.preventDefault());
     });
 
+    /* ---------- Videos del collage: se reproducen solo mientras se ven ---------- */
+
+    $$('video[data-autoplay]').forEach((video) => {
+        if (reduce) { video.controls = true; return; }
+        new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) video.play().catch(() => { video.controls = true; });
+            else video.pause();
+        }, { threshold: 0.25 }).observe(video);
+    });
+
     /* ---------- Revista: páginas que se dan vuelta ---------- */
 
     $$('[data-magazine]').forEach((mag) => {
