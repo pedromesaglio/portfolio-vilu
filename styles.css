@@ -327,8 +327,20 @@ html:not(.js) .panel-close { display: none; }
 #h-bkina img { width: min(100%, 30rem); }   /* sin auriculares arriba: a igual ancho se vería más grande */
 #h-salamanca img { width: min(100%, 32rem); }
 #h-mnba img { width: min(100%, 32rem); }
-/* el logo tiene que leerse entero: la mascota baja un poco */
-#secretaria .art--b { top: 45%; }
+/* SecretarIA: la web grande arriba, la mascota al costado y la imagen apaisada cruzando por debajo */
+#secretaria .split-art { aspect-ratio: 1 / 1.14; }   /* más alto: así la mascota queda entera arriba de la apaisada */
+#secretaria .art--a { width: 94%; aspect-ratio: 1754 / 1096; rotate: -3deg; }
+#secretaria .art--b { top: 29%; width: 56%; }
+#secretaria .art--c { left: auto; right: 20%; bottom: 0; width: 128%; aspect-ratio: 3 / 1; }
+@media (max-width: 1480px) {
+    #secretaria .art--c { right: 10%; width: 122%; }
+}
+@media (max-width: 1220px) {
+    #secretaria .art--c { right: 2%; width: 108%; }
+}
+@media (max-width: 1040px) {
+    #secretaria .art--c { right: 0; width: 100%; }
+}
 
 .split-art { position: relative; aspect-ratio: 1 / 1; }
 .art { position: absolute; overflow: hidden; border-radius: var(--r); background: var(--tint); box-shadow: 0 22px 46px rgba(66, 37, 29, 0.2); }
