@@ -371,6 +371,39 @@ html:not(.js) .panel-close { display: none; }
     .ig { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Brandbook de Salamanca como revista */
+.mag { margin-top: clamp(80px, 9vw, 150px); }
+.mag-stage { display: flex; justify-content: center; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.mag-stage:focus-visible { outline: 3px solid var(--brown-deep); outline-offset: 8px; }
+.mag-book { position: relative; width: min(100%, calc((100svh - 230px) * 2.828)); min-width: min(100%, 640px); aspect-ratio: 2.828 / 1; perspective: 2800px; transition: transform 0.7s var(--ease-in-out); }
+.mag-book > img { display: block; width: 50%; margin: 0 auto; }
+.mag-book.at-cover { transform: translateX(-25%); }
+.mag-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.2, 1); }
+.mag-leaf.is-turned { transform: rotateY(-180deg); }
+.mag-face { position: absolute; inset: 0; overflow: hidden; background: #F0E8D8; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* la sombra solo en las dos hojas a la vista: si no, se suma una por cada hoja apilada */
+.mag-leaf.is-top .mag-face { box-shadow: 0 16px 36px rgba(36, 16, 9, 0.24); }
+.mag-face img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.mag-face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(36, 16, 9, 0.2), rgba(36, 16, 9, 0) 8%); }
+.mag-face--back { transform: rotateY(180deg); }
+.mag-face--back::after { background: linear-gradient(270deg, rgba(36, 16, 9, 0.2), rgba(36, 16, 9, 0) 8%); }
+.mag-foot { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) auto; align-items: center; gap: 24px; margin-top: 28px; }
+.mag-where { margin: 0; font-weight: 700; font-size: var(--s-small); font-variant-numeric: tabular-nums; }
+.mag-range { width: 100%; accent-color: var(--brown-deep); cursor: pointer; }
+.mag-full[hidden] { display: none; }
+.mag:fullscreen { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 24px clamp(16px, 4vw, 56px); background: var(--orange); overflow: auto; }
+.mag:fullscreen .deck-head { margin-bottom: 20px; }
+/* en el celular, de a una página */
+.mag.is-single .mag-book { width: 100%; min-width: 0; aspect-ratio: 1400 / 990; }
+.mag.is-single .mag-leaf { left: 0; width: 100%; }
+.mag.is-single .mag-leaf { transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.2, 1), opacity 0.25s ease 0.4s; }
+.mag.is-single .mag-leaf.is-turned { opacity: 0; pointer-events: none; }
+.mag.is-single .mag-face::after { display: none; }
+@media (max-width: 700px) {
+    .mag-foot { grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { .mag-book, .mag-leaf, .mag.is-single .mag-leaf { transition: none; } }
+
 /* SecretarIA: la web grande arriba, la mascota al costado y la imagen apaisada cruzando por debajo */
 #salamanca .art--a { left: -22%; aspect-ratio: 1600 / 1133; border: 8px solid var(--white); }   /* corrida para que se vea la puerta entera */
 #salamanca .art--b { right: -3%; width: 62%; }

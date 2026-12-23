@@ -467,6 +467,110 @@
         scroller.addEventListener('dragstart', (e) => e.preventDefault());
     });
 
+    /* ---------- Revista: páginas que se dan vuelta ---------- */
+
+    $$('[data-magazine]').forEach((mag) => {
+        const stage = $('.mag-stage', mag);
+        const book = $('.mag-book', mag);
+        const where = $('.mag-where', mag);
+        const range = $('.mag-range', mag);
+        const full = $('.mag-full', mag);
+        const total = Number(mag.dataset.pages);
+        const narrow = window.matchMedia('(max-width: 700px)');
+        // secciones por doble página: 1, 2-3, 4-5...
+        const sections = ['portada', 'presentación', 'apertura', 'índice', 'acerca del proyecto', 'concepto de marca', 'variables de marca',
+            'paleta y tipografías', 'papelería', 'merch', 'uniforme', 'señalética', 'revista Rincón', 'folleto y desplegable',
+            'app y web', 'Instagram', 'campaña publicitaria', 'contratapa'];
+        let single = narrow.matches;
+        let leaves = [];
+        let at = 0;
+
+        const face = (page, side) => {
+            const el = document.createElement('div');
+            el.className = 'mag-face mag-face--' + side;
+            if (page >= 1 && page <= total) {
+                const img = new Image();
+                img.dataset.src = mag.dataset.src + String(page).padStart(2, '0') + '.webp';
+                img.alt = 'Página ' + page + ': ' + sections[Math.floor(page / 2)];
+                img.decoding = 'async';
+                el.append(img);
+            }
+            return el;
+        };
+
+        const settle = (leaf, i) => { leaf.style.zIndex = i < at ? i + 1 : leaves.length - i; };
+
+        const show = (k, animate = true) => {
+            const from = at;
+            at = clamp(k, 0, leaves.length - 1);
+            leaves.forEach((leaf, i) => {
+                // solo se descargan las páginas cercanas a la abierta
+                if (Math.abs(i - at) <= 2) $$('img[data-src]', leaf).forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+                leaf.classList.toggle('is-turned', i < at);
+                leaf.classList.toggle('is-top', i === at || i === at - 1);
+                clearTimeout(leaf.settleTimer);
+                const moving = animate && !reduce && i >= Math.min(from, at) && i < Math.max(from, at);
+                if (moving) {
+                    leaf.style.zIndex = leaves.length + (at > from ? i : leaves.length - i);
+                    leaf.settleTimer = setTimeout(() => settle(leaf, i), 800);
+                } else settle(leaf, i);
+            });
+            book.classList.toggle('at-cover', !single && at === 0);
+            range.value = at;
+            const first = single ? at + 1 : Math.max(1, at * 2);
+            const pages = single || at === 0 ? String(first) : first + '–' + (first + 1);
+            where.textContent = sections[Math.floor(first / 2)] + ' · ' + pages + ' / ' + total;
+        };
+
+        const build = () => {
+            const page = leaves.length ? (single ? at + 1 : Math.max(1, at * 2)) : 1;
+            single = narrow.matches;
+            mag.classList.toggle('is-single', single);
+            const count = single ? total : Math.ceil(total / 2);
+            leaves = Array.from({ length: count }, (_, i) => {
+                const leaf = document.createElement('div');
+                leaf.className = 'mag-leaf';
+                leaf.append(face(single ? i + 1 : i * 2 + 1, 'front'), face(single ? 0 : i * 2 + 2, 'back'));
+                return leaf;
+            });
+            book.replaceChildren(...leaves);
+            range.max = count - 1;
+            at = single ? page - 1 : Math.floor(page / 2);
+            show(at, false);
+        };
+        build();
+        narrow.addEventListener('change', build);
+
+        $$('[data-mag]', mag).forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.mag))));
+        range.addEventListener('input', () => show(Number(range.value), false));
+        stage.addEventListener('keydown', (e) => {
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+            e.preventDefault();
+            show(at + (e.key === 'ArrowRight' ? 1 : -1));
+        });
+        // tocar la página de la derecha avanza, la de la izquierda vuelve; también se puede deslizar
+        let startX = null;
+        stage.addEventListener('pointerdown', (e) => { if (e.button === 0) startX = e.clientX; });
+        stage.addEventListener('pointercancel', () => { startX = null; });
+        stage.addEventListener('pointerup', (e) => {
+            if (startX === null) return;
+            const dx = e.clientX - startX;
+            startX = null;
+            if (Math.abs(dx) > 40) return show(at + (dx < 0 ? 1 : -1));
+            const box = stage.getBoundingClientRect();
+            show(at + (at === 0 || e.clientX > box.left + box.width / 2 ? 1 : -1));
+        });
+
+        if (!mag.requestFullscreen) full.hidden = true;
+        full.addEventListener('click', () => {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else mag.requestFullscreen();
+        });
+        document.addEventListener('fullscreenchange', () => {
+            full.textContent = document.fullscreenElement === mag ? 'salir de pantalla completa' : 'pantalla completa';
+        });
+    });
+
     /* ---------- Carruseles: botones, arrastre y teclado ---------- */
 
     $$('.deck').forEach((deck) => {
