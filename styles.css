@@ -277,6 +277,8 @@ h3 { font-size: var(--s-h3); }
 .panel:focus, .panel:focus-visible { outline: none; }
 .js .panel:not(.is-open) { display: none; }
 .panel-close { position: absolute; top: 8px; right: var(--m); z-index: 5; }
+/* la categoría, en la esquina de arriba a la izquierda de cada proyecto, a la altura de "cerrar" */
+.panel-cat { position: absolute; top: 8px; left: var(--m); z-index: 5; display: flex; align-items: center; min-height: 44px; font-size: clamp(17px, 1.5vw, 22px); font-weight: 800; }
 .panel-body { padding: clamp(68px, 5vw, 76px) var(--m) clamp(96px, 10vw, 170px); }
 .panel .split-art { justify-self: center; width: min(100%, calc(100svh - 190px)); min-width: min(100%, 340px); }
 /* la hoja de contacto se despega del proyecto abierto, aunque compartan color */
