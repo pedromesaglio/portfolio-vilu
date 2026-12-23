@@ -309,6 +309,9 @@ html:not(.js) .panel-close { display: none; }
 .split--flip { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
 .split-copy > * + * { margin-top: 26px; }
 .split-copy h2 + .lead { margin-top: 36px; }
+.split-copy h2 + .project-sub { margin-top: 22px; }
+.project-sub { font-size: clamp(21px, 2vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.split-copy .project-sub + .lead { margin-top: 14px; }
 .quote p { font-size: clamp(24px, 2.6vw, 42px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; text-transform: lowercase; }
 .facts { display: grid; gap: 14px; }
 .facts dt { font-size: var(--s-small); font-weight: 800; text-transform: lowercase; opacity: 0.8; }
