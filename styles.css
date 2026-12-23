@@ -537,17 +537,28 @@ html:not(.js) .panel-close { display: none; }
 /* Contacto */
 .contact h2 { color: var(--brown); }
 .contact .lead { margin-top: 36px; }
-.contact-rows { margin-top: clamp(36px, 5vw, 72px); }
-.row-link {
-    display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0.18em 0;
-    font-size: clamp(26px, 4.8vw, 82px); font-weight: 900; letter-spacing: -0.05em; line-height: 1.1;
-    text-decoration: none; overflow-wrap: anywhere;
+.contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(12px, 1.6vw, 24px); margin-top: clamp(36px, 5vw, 72px); }
+.contact-card {
+    container-type: inline-size; display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: center; height: 100%;
+    padding: clamp(20px, 2.6vw, 40px); border-radius: calc(var(--r) * 1.4); background: var(--white); color: var(--brown); text-decoration: none;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
 }
-.row-link .ico { width: 0.7em; height: 0.7em; transition: transform 0.3s var(--ease-out); }
-.row-link span { min-width: 0; transition: color 0.18s ease; }
+.cc-icon, .cc-go { display: grid; place-items: center; border-radius: 50%; }
+.cc-icon { justify-self: start; width: 56px; height: 56px; background: var(--brown); color: var(--butter); }
+.cc-icon .ico { width: 27px; height: 27px; }
+.cc-go { justify-self: end; width: 48px; height: 48px; border: 2px solid var(--brown); transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.cc-go .ico { width: 18px; height: 18px; transition: transform 0.25s var(--ease-out); }
+.cc-label { grid-column: 1 / -1; margin-top: clamp(28px, 3.6vw, 60px); margin-bottom: 4px; font-size: var(--s-ui); font-weight: 600; }
+.cc-value { grid-column: 1 / -1; font-size: clamp(17px, 7cqi, 52px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.3; white-space: nowrap; }
+.cc-value span { padding-bottom: 0.08em; background: linear-gradient(var(--orange), var(--orange)) 0 100% / 0% 0.1em no-repeat; transition: background-size 0.35s var(--ease-out); }
+.contact-card:active { transform: scale(0.985); }
+.contact-card:focus-visible { outline: 3px solid var(--brown); outline-offset: 4px; }
+.contact-card:focus-visible .cc-value span, .contact-card:active .cc-value span { background-size: 100% 0.1em; }
 @media (hover: hover) and (pointer: fine) {
-    .row-link:hover span { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 0.14em; }
-    .row-link:hover .ico { transform: translateX(10px); }
+    .contact-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(36, 16, 9, 0.14); }
+    .contact-card:hover .cc-value span { background-size: 100% 0.1em; }
+    .contact-card:hover .cc-go { background: var(--orange); border-color: var(--orange); color: var(--white); }
+    .contact-card:hover .cc-go .ico { transform: translate(2px, -2px); }
 }
 
 
@@ -622,15 +633,12 @@ html:not(.js) .panel-close { display: none; }
     .deck-head h3 .num { display: none; }
     .slide .shot-btn img { height: clamp(200px, 36svh, 320px); }
     .bubble { left: -10px; }
-    .row-link { font-size: 5.8vw; }
     .lb-stage { inset: 68px 8px 84px; }
     .lb-prev, .lb-next { top: auto; bottom: 14px; translate: none; }
     .lb-prev { left: auto; right: 76px; }
     .lb-next { right: 14px; }
     .lb-count { display: none; }
 }
-
-/* ---------- Movimiento reducido ---------- */
 
 /* ---------- Ajustes para el teléfono ---------- */
 
@@ -643,7 +651,6 @@ html:not(.js) .panel-close { display: none; }
     .phone-screen .ig-highlights { gap: 4px; padding-inline: 12px; }
     .ig-highlights li { width: 56px; }
     .ig-scroll { overscroll-behavior: auto; }
-    .row-link { min-height: 44px; }
     .menu-foot a { display: inline-block; padding: 12px 0; }
 }
 
@@ -659,6 +666,8 @@ html:not(.js) .panel-close { display: none; }
     .hero-sub { margin-top: 0; }
     .hero-cta { margin-top: 16px; }
 }
+
+/* ---------- Movimiento reducido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
     .js .line-in { transform: none; transition: none; }
