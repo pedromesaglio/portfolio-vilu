@@ -325,6 +325,7 @@ html:not(.js) .panel-close { display: none; }
 .logotype { line-height: 0; }
 .logotype img { display: block; width: min(100%, 34rem); height: auto; }
 #h-bkina img { width: min(100%, 30rem); }   /* sin auriculares arriba: a igual ancho se vería más grande */
+#h-salamanca img { width: min(100%, 32rem); }
 /* el logo tiene que leerse entero: la mascota baja un poco */
 #secretaria .art--b { top: 45%; }
 
