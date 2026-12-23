@@ -160,7 +160,7 @@
 
     if ('IntersectionObserver' in window) {
         const links = $$('.nav a');
-        const map = { salamanca: 'trabajo', mnba: 'trabajo', bkina: 'trabajo', trabajo: 'trabajo', 'sobre-mi': 'sobre-mi', contacto: 'contacto' };
+        const map = { salamanca: 'trabajo', mnba: 'trabajo', bkina: 'trabajo', secretaria: 'trabajo', trabajo: 'trabajo', 'sobre-mi': 'sobre-mi', contacto: 'contacto' };
         const spy = new IntersectionObserver((entries) => {
             entries.forEach((e) => {
                 if (!e.isIntersecting) return;
