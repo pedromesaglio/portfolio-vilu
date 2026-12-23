@@ -498,6 +498,7 @@ html:not(.js) .panel-close { display: none; }
 /* Sobre mí */
 .split--about { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
 .about h2 { color: var(--brown); }
+.about h2 .line:first-child { color: var(--orange); }
 .about .tools li { background: var(--white); }
 .about-id { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; }
 .tools { display: flex; gap: 8px; }
