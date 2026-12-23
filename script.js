@@ -100,22 +100,80 @@
         const vh = window.innerHeight;
         const menuOpen = menu.classList.contains('is-open');
 
-        header.classList.toggle('is-solid', y > vh * 0.45 || menuOpen);
+        header.classList.toggle('is-solid', y > 12 && !menuOpen);
+        header.classList.toggle('has-brand', y > vh * 0.45 || menuOpen);
         if (!menuOpen) {
             if (y > lastY + 4 && y > vh * 0.6) header.classList.add('is-hidden');
             else if (y < lastY - 4 || y < vh * 0.6) header.classList.remove('is-hidden');
         }
         lastY = y;
 
-        if (!reduce.matches) {
-            if (heroName) {
-                const p = clamp(y / vh, 0, 1);
-                heroName.style.transform = `scale(${(1 - 0.06 * p).toFixed(4)})`;
-            }
-            if (footerName && main && footer) {
-                const shown = clamp((vh - main.getBoundingClientRect().bottom) / footer.offsetHeight, 0, 1);
-                footerName.style.transform = `scale(${(0.94 + 0.06 * shown).toFixed(4)})`;
-            }
+        if (!reduce.matches) scrollEffects(y, vh);
+    }
+
+    /* ---------- Efectos ligados al scroll ---------- */
+
+    const heroLines = $$('.hero-line');
+    const heroAside = $('.hero-aside');
+    const covers = $$('.shot--hero').map((el) => ({ el, frame: $('.shot-btn', el), img: $('img', el) }));
+    const rows = $$('.row').map((el) => ({ el, figures: $$('.shot', el) }));
+    const bio = $('.about-lead');
+    let words = [];
+
+    if (bio && !reduce.matches) {
+        const parts = bio.textContent.trim().split(/\s+/);
+        bio.textContent = '';
+        words = parts.map((part, i) => {
+            const span = document.createElement('span');
+            span.textContent = part;
+            bio.append(span, i < parts.length - 1 ? ' ' : '');
+            return span;
+        });
+    }
+
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    // 0 cuando el borde superior entra por abajo, 1 tras recorrer "span" pantallas
+    const entered = (el, vh, span) => clamp((vh - el.getBoundingClientRect().top) / (vh * span), 0, 1);
+
+    function scrollEffects(y, vh) {
+        const vw = doc.clientWidth;
+
+        const h = clamp(y / (vh * 0.9), 0, 1);
+        if (heroLines.length === 2) {
+            heroLines[0].style.transform = `translateX(${(-0.11 * vw * h).toFixed(1)}px)`;
+            heroLines[1].style.transform = `translateX(${(0.14 * vw * h).toFixed(1)}px)`;
+        }
+        if (heroAside && vw > 720) {
+            heroAside.style.opacity = h > 0 ? clamp(1 - h * 1.6, 0, 1).toFixed(3) : '';
+        }
+
+        covers.forEach(({ el, frame, img }) => {
+            const e = easeOut(entered(el, vh, 0.85));
+            frame.style.clipPath = `inset(${((1 - e) * 9).toFixed(2)}% ${((1 - e) * 11).toFixed(2)}%)`;
+            img.style.transform = `scale(${(1.18 - 0.18 * e).toFixed(4)})`;
+        });
+
+        rows.forEach(({ el, figures }) => {
+            const p = entered(el, vh, 0.7);
+            const e = easeOut(p);
+            figures.forEach((figure, i) => {
+                const lag = vw > 900 ? 56 + i * 56 : 48;
+                figure.style.transform = `translateY(${((1 - e) * lag).toFixed(1)}px)`;
+                figure.style.opacity = clamp(0.15 + p * 1.7, 0, 1).toFixed(3);
+            });
+        });
+
+        if (words.length) {
+            const r = bio.getBoundingClientRect();
+            const lit = clamp((vh * 0.88 - r.top) / (r.height + vh * 0.22), 0, 1) * words.length;
+            words.forEach((word, i) => {
+                word.style.opacity = (0.16 + 0.84 * clamp(lit - i, 0, 1)).toFixed(2);
+            });
+        }
+
+        if (footerName && main && footer) {
+            const shown = clamp((vh - main.getBoundingClientRect().bottom) / footer.offsetHeight, 0, 1);
+            footerName.style.transform = `translateY(${((1 - shown) * 42).toFixed(2)}%)`;
         }
     }
 
