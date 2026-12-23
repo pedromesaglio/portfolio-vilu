@@ -346,6 +346,12 @@ html:not(.js) .panel-close { display: none; }
 .ig-profile { padding: 16px 16px 18px; }
 .ig-avatar { display: block; width: 76px; height: 76px; margin-bottom: 12px; padding: 8px; border: 1px solid #dedede; border-radius: 50%; object-fit: contain; }
 .ig-name { font-weight: 700; }
+.ig-avatar--full { padding: 0; object-fit: cover; }
+.ig-link { display: inline-block; margin-top: 4px; color: #00376b; font-weight: 600; text-decoration: none; }
+.phone-screen .ig-highlights { display: flex; justify-content: space-between; gap: 8px; padding: 0 16px 16px; }
+.ig-highlights li { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 66px; font-size: 11px; white-space: nowrap; }
+.ig-highlights img { width: 58px; height: 58px; padding: 3px; border: 1px solid #dedede; border-radius: 50%; object-fit: cover; }
+.phone[data-grid="tall"] .ig-cell img { aspect-ratio: 4 / 5; object-position: 50% 50%; }
 .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
 .ig-cell { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #f2f2f2; cursor: pointer; overflow: hidden; }
 .ig-cell img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 14%; transition: scale 0.16s var(--ease-out), opacity 0.16s ease; }

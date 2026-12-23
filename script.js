@@ -410,6 +410,7 @@
         const title = $('.ig-title', phone);
         const cells = $$('.ig-cell', phone);
         const avatar = $('.ig-avatar', phone);
+        const user = phone.dataset.user;
         const go = (top) => scroller.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
 
         cells.forEach((cell) => {
@@ -419,7 +420,7 @@
             face.src = avatar.getAttribute('src');
             face.alt = '';
             who.className = 'ig-who';
-            who.append(face, 'secretaria.ar');
+            who.append(face, user);
             const img = $('img', cell).cloneNode();
             if (cell.dataset.reel) {
                 // los reels no se reproducen acá: la portada lleva al original
@@ -444,7 +445,7 @@
         scroller.addEventListener('scroll', () => {
             const inFeed = scroller.scrollTop > feed.offsetTop - 80;
             back.hidden = !inFeed;
-            title.textContent = inFeed ? 'Publicaciones' : 'secretaria.ar';
+            title.textContent = inFeed ? 'Publicaciones' : user;
         }, { passive: true });
         back.addEventListener('click', () => { go(0); scroller.focus({ preventScroll: true }); });
 
