@@ -276,8 +276,8 @@ h3 { font-size: var(--s-h3); }
 .panel { position: relative; overflow-x: clip; }
 .panel:focus, .panel:focus-visible { outline: none; }
 .js .panel:not(.is-open) { display: none; }
-.panel-close { position: absolute; top: clamp(18px, 2.4vw, 32px); right: var(--m); z-index: 5; }
-.panel-body { padding: clamp(84px, 7vw, 104px) var(--m) clamp(96px, 10vw, 170px); }
+.panel-close { position: absolute; top: 8px; right: var(--m); z-index: 5; }
+.panel-body { padding: clamp(68px, 5vw, 76px) var(--m) clamp(96px, 10vw, 170px); }
 .panel .split-art { justify-self: center; width: min(100%, calc(100svh - 190px)); min-width: min(100%, 340px); }
 /* la hoja de contacto se despega del proyecto abierto, aunque compartan color */
 .drawer.is-open + .contact { box-shadow: 0 -18px 44px rgba(36, 16, 9, 0.14); }

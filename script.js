@@ -215,24 +215,43 @@
         tweens = [];
     }
 
-    // Trazo: baja recto por la columna de la tarjeta y después se abre en curva hasta los dos bordes.
+    // Trazo: el color cae desde la tarjeta y, apenas debajo de la grilla, se abre a todo el ancho.
+    // Curva cóncava en la unión con la tarjeta y esquinas redondeadas en las dos puntas.
     // Se mide con offset* para que no lo afecten las animaciones de entrada ni el hover.
     function shape(panel, p) {
         const li = cardFor(panel).closest('li');
-        const r = parseFloat(getComputedStyle(cardFor(panel)).borderTopLeftRadius) || 0;
+        const radius = parseFloat(getComputedStyle(cardFor(panel)).borderTopLeftRadius) || 0;
+        const small = doc.clientWidth < 720;
         const width = section.clientWidth;
         const left = li.offsetLeft;
         const right = left + li.offsetWidth;
-        const top = li.offsetTop + li.offsetHeight - r - 12;
+        const top = li.offsetTop + li.offsetHeight - radius - 12;
         const neck = grid.offsetTop + grid.offsetHeight;
-        const depth = (section.offsetHeight + 1 - neck) * p;
-        const spread = Math.pow(p, 1.4);
-        const l = left * (1 - spread);
-        const rt = right + (width - right) * spread;
-        const end = neck + depth;
-        const a = neck + depth * 0.68;
-        const b = neck + depth * 0.32;
-        return `M ${left} ${top} H ${right} V ${neck} C ${right} ${a} ${rt} ${b} ${rt} ${end} H ${l} C ${l} ${b} ${left} ${a} ${left} ${neck} Z`;
+        const shoulder = neck + (small ? 14 : 22);   // donde empieza la banda de color
+        const fillet = small ? 14 : 22;              // curva contra la tarjeta
+        const corner = small ? 28 : 56;              // curva en las puntas
+        const end = neck + (section.offsetHeight + 1 - neck) * clamp(p / 0.55, 0, 1);
+        const spread = easeInOut(clamp((p - 0.25) / 0.75, 0, 1));
+        const lx = left * (1 - spread);
+        const rx = right + (width - right) * spread;
+        const room = end - shoulder;
+
+        // Mientras cae es una gota con la punta redondeada
+        const round = radius * (1 - clamp(p / 0.55, 0, 1));
+        if (room <= 0 || spread === 0) {
+            const tip = Math.min(round, Math.max(0, end - top));
+            return `M ${left} ${top} H ${right} V ${end - tip} Q ${right} ${end} ${right - tip} ${end} H ${left + tip} Q ${left} ${end} ${left} ${end - tip} Z`;
+        }
+        const fr = Math.min(fillet, (rx - right) / 2, room);   // con poco margen, mitad curva para cada lado
+        const fl = Math.min(fillet, (left - lx) / 2, room);
+        const cr = Math.min(corner, rx - right - fr, room);
+        const cl = Math.min(corner, left - lx - fl, room);
+        const br = Math.min(round, room - cr, (rx - lx) / 2);
+        const bl = Math.min(round, room - cl, (rx - lx) / 2);
+        return `M ${left} ${top} H ${right} V ${shoulder - fr} Q ${right} ${shoulder} ${right + fr} ${shoulder} `
+            + `H ${rx - cr} Q ${rx} ${shoulder} ${rx} ${shoulder + cr} V ${end - br} Q ${rx} ${end} ${rx - br} ${end} `
+            + `H ${lx + bl} Q ${lx} ${end} ${lx} ${end - bl} V ${shoulder + cl} `
+            + `Q ${lx} ${shoulder} ${lx + cl} ${shoulder} H ${left - fl} Q ${left} ${shoulder} ${left} ${shoulder - fl} Z`;
     }
 
     function draw(panel, p) {
@@ -316,7 +335,7 @@
         scrollToDrawer();
 
         if (reduce) { unfold(panel); return; }
-        tween(520, (p) => draw(panel, start + (1 - start) * p), () => unfold(panel));
+        tween(620, (p) => draw(panel, start + (1 - start) * p), () => unfold(panel));
     }
 
     function closePanel() {
