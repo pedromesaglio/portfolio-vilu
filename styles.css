@@ -285,7 +285,6 @@ h3 { font-size: var(--s-h3); }
 .sheet--orange .facts dt { opacity: 1; }
 /* nombre de marca: respeta las mayúsculas de "IA" */
 .brand-case { text-transform: none; }
-.brand-case .ia { color: var(--brown); }
 /* el logo tiene que leerse entero: la mascota baja un poco */
 #secretaria .art--b { top: 45%; }
 
