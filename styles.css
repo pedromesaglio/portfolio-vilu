@@ -319,7 +319,7 @@ h3 { font-size: var(--s-h3); }
 /* Sobre mí */
 .split--about { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
 .about h2 { color: var(--brown); }
-.about .tools li, .about .step--butter { background: var(--white); }
+.about .tools li { background: var(--white); }
 .about-id { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; }
 .tools { display: flex; gap: 8px; }
 .tools li {
@@ -338,17 +338,13 @@ h3 { font-size: var(--s-h3); }
 .bubble i:nth-child(3) { animation-delay: 0.36s; }
 @keyframes typing { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-6px); } }
 
-.step {
-    flex: 0 0 clamp(250px, 27vw, 420px); scroll-snap-align: start; user-select: none;
-    display: flex; flex-direction: column; gap: 12px; min-height: clamp(320px, 44svh, 420px);
-    padding: 28px; border-radius: var(--r);
+.grad {
+    margin-top: clamp(64px, 8vw, 130px); padding: clamp(36px, 6vw, 96px) clamp(24px, 5vw, 80px);
+    border-radius: calc(var(--r) * 1.4); background: var(--brown); color: var(--butter);
+    font-size: clamp(38px, 6.6vw, 112px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.95;
+    text-align: center; text-wrap: balance;
 }
-.step--brown { background: var(--brown); color: var(--butter); }
-.step--butter { background: var(--butter); }
-.step--orange { background: var(--orange); color: var(--brown-deep); }
-.step-year { font-size: clamp(48px, 5vw, 80px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.9; }
-.step h4 { margin-top: auto; font-size: 26px; line-height: 1; }
-.step p:last-child { font-size: var(--s-ui); font-weight: 600; line-height: 1.5; }
+.grad span { color: var(--orange); }
 
 /* Contacto */
 .contact h2 { color: var(--brown); }
@@ -499,7 +495,6 @@ h3 { font-size: var(--s-h3); }
     .card-go { width: 42px; height: 42px; right: 10px; bottom: 10px; }
     .deck-head h3 .num { display: none; }
     .slide .shot-btn img { height: clamp(200px, 36svh, 320px); }
-    .step { flex-basis: 76vw; padding: 22px; }
     .bubble { left: -10px; }
     .fields { grid-template-columns: 1fr; }
     .row-link { font-size: 5.8vw; }
