@@ -31,3 +31,5 @@ __pycache__/
 
 # Vercel
 .vercel
+
+.taste-skill/

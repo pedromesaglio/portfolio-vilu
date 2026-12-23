@@ -1,296 +1,348 @@
-// Navegación móvil
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
-const navLinks = document.querySelectorAll('.nav-link');
+(() => {
+    'use strict';
 
-hamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    hamburger.classList.toggle('active');
-});
+    const doc = document.documentElement;
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Cerrar menú al hacer click en un link
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        hamburger.classList.remove('active');
-    });
-});
+    const header = $('[data-header]');
+    const heroName = $('[data-fit-hero]');
+    const footerName = $('[data-fit-footer]');
+    const footer = $('.site-footer');
+    const main = $('.site-main');
 
-// Smooth scroll para enlaces
-document.querySelectorAll('a[href^="#"]:not(.modal-link-btn)').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offsetTop = target.offsetTop - 80;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
+    /* ---------- Nombre ajustado al ancho ---------- */
 
-// Modal de proyectos
-const modal = document.getElementById('project-modal');
-const modalClose = document.querySelector('.modal-close');
-const openProjectButtons = document.querySelectorAll('.open-project');
-
-openProjectButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        const panel = button.closest('.project-panel');
-        if (!panel) return;
-
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-
-        const title = panel.dataset.title;
-        const categoryLabel = panel.dataset.categoryLabel;
-        const description = panel.dataset.description;
-        const client = panel.dataset.client || '-';
-        const year = panel.dataset.year || '2025';
-        const services = panel.dataset.services || '-';
-
-        modal.querySelector('.modal-title').textContent = title;
-        modal.querySelector('.modal-category').textContent = categoryLabel;
-        modal.querySelector('.modal-description').textContent = description;
-
-        const modalClient = document.getElementById('modal-client');
-        const modalYear = document.getElementById('modal-year');
-        const modalServices = document.getElementById('modal-services');
-        if (modalClient) modalClient.textContent = client;
-        if (modalYear) modalYear.textContent = year;
-        if (modalServices) modalServices.textContent = services;
-
-        const imgEl = panel.querySelector('.panel-image img');
-        const modalImageContainer = modal.querySelector('.modal-image');
-        if (imgEl) {
-            modalImageContainer.innerHTML = `<img src="${imgEl.src}" alt="${title}">`;
-        } else {
-            modalImageContainer.innerHTML = '<div class="image-placeholder">Imagen del proyecto</div>';
-        }
-
-        const links = [
-            { id: 'modal-link-app', url: panel.dataset.linkApp, label: panel.dataset.linkAppLabel },
-            { id: 'modal-link-web', url: panel.dataset.linkWeb, label: panel.dataset.linkWebLabel },
-            { id: 'modal-link-book', url: panel.dataset.linkBook, label: panel.dataset.linkBookLabel }
-        ];
-
-        links.forEach(({ id, url, label }) => {
-            const btn = document.getElementById(id);
-            if (!btn) return;
-            btn.href = url || '#';
-            btn.style.display = url ? 'flex' : 'none';
-            if (url && label) btn.querySelector('span').textContent = label;
-        });
-    });
-});
-
-modalClose.addEventListener('click', () => {
-    modal.classList.remove('active');
-    document.body.style.overflow = 'auto';
-});
-
-// Cerrar modal al hacer click fuera del contenido
-modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        modal.classList.remove('active');
-        document.body.style.overflow = 'auto';
+    function fit(el) {
+        if (!el) return;
+        const probe = $('[data-fit-measure]', el);
+        if (!probe) return;
+        const holder = el.parentElement;
+        holder.style.setProperty('--fit', '100px');
+        const avail = el.clientWidth;
+        const w = probe.offsetWidth;
+        if (!avail || !w) return;
+        holder.style.setProperty('--fit', `${((avail / w) * 100 * 0.992).toFixed(2)}px`);
     }
-});
 
-// Cerrar modal con ESC
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-        modal.classList.remove('active');
-        document.body.style.overflow = 'auto';
+    let fitQueued = false;
+    function fitAll() {
+        if (fitQueued) return;
+        fitQueued = true;
+        requestAnimationFrame(() => {
+            fitQueued = false;
+            fit(heroName);
+            fit(footerName);
+        });
     }
-});
 
-// Animación de elementos al hacer scroll con Intersection Observer
-const observerOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -100px 0px'
-};
+    fitAll();
+    if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(fitAll);
+        ro.observe($('.hero'));
+        ro.observe(footer);
+    } else {
+        window.addEventListener('resize', fitAll);
+    }
 
-const fadeInObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
-            entry.target.style.opacity = '1';
-        }
+    const fontsReady = (document.fonts && document.fonts.load)
+        ? Promise.race([
+            Promise.all([
+                document.fonts.load('800 100px "Bricolage Grotesque"'),
+                document.fonts.load('500 16px "Bricolage Grotesque"'),
+                document.fonts.load('400 20px Newsreader'),
+                document.fonts.load('italic 400 20px Newsreader')
+            ]),
+            new Promise((r) => setTimeout(r, 1200))
+        ])
+        : Promise.resolve();
+
+    fontsReady.then(() => {
+        fit(heroName);
+        fit(footerName);
+        doc.classList.add('ready');
     });
-}, observerOptions);
 
-// Observar elementos que deben animarse
-const animatedElements = document.querySelectorAll('.section-header');
-animatedElements.forEach(el => {
-    el.style.opacity = '0';
-    fadeInObserver.observe(el);
-});
+    /* ---------- Aparición al hacer scroll ---------- */
 
-// Navbar: sombra sutil al scrollear (sin cambios de color)
-const navbar = document.getElementById('navbar');
+    function setupReveal() {
+        if (reduce.matches || !('IntersectionObserver' in window)) return;
+        const vh = window.innerHeight;
+        const targets = $$('[data-reveal]').filter((el) => el.getBoundingClientRect().top > vh * 0.9);
+        targets.forEach((el) => el.classList.add('pending'));
 
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.pageYOffset > 8);
-});
-
-// Formulario de contacto
-const contactForm = document.querySelector('.contact-form');
-
-if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        // Obtener los valores del formulario
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const message = document.getElementById('message').value;
-
-        // Validación básica
-        if (!name || !email || !message) {
-            alert('Por favor completa todos los campos');
-            return;
-        }
-
-        const submitButton = contactForm.querySelector('.submit-button');
-        const originalText = submitButton.textContent;
-
-        try {
-            // Mostrar estado de carga
-            submitButton.textContent = 'Enviando...';
-            submitButton.disabled = true;
-
-            // Enviar al backend
-            const response = await fetch('/api/contact', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    name,
-                    email,
-                    message
-                })
+        const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting);
+            visible.forEach((entry, i) => {
+                entry.target.style.setProperty('--d', `${Math.min(i, 5) * 70}ms`);
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
             });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
 
-            const data = await response.json();
+        targets.forEach((el) => io.observe(el));
+    }
+    setupReveal();
 
-            if (data.success) {
-                // Mensaje de éxito
-                submitButton.textContent = '¡Enviado!';
-                submitButton.style.background = '#4caf50';
+    /* ---------- Scroll: header, nombre y pie ---------- */
 
-                setTimeout(() => {
-                    alert(`¡Gracias ${name}! Tu mensaje ha sido enviado exitosamente. Te contactaremos pronto a ${email}`);
-                    contactForm.reset();
-                    submitButton.textContent = originalText;
-                    submitButton.style.background = '';
-                    submitButton.disabled = false;
-                }, 1000);
-            } else {
-                throw new Error(data.error || 'Error al enviar mensaje');
-            }
-        } catch (error) {
-            console.error('Error:', error);
-            alert('Hubo un error al enviar tu mensaje. Por favor intenta de nuevo.');
-            submitButton.textContent = originalText;
-            submitButton.disabled = false;
+    const menu = $('[data-menu]');
+    const menuBtn = $('[data-menu-toggle]');
+    const menuLabel = $('[data-menu-label]');
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function update() {
+        ticking = false;
+        const y = window.scrollY;
+        const vh = window.innerHeight;
+        const menuOpen = menu.classList.contains('is-open');
+
+        header.classList.toggle('is-solid', y > vh * 0.45 || menuOpen);
+        if (!menuOpen) {
+            if (y > lastY + 4 && y > vh * 0.6) header.classList.add('is-hidden');
+            else if (y < lastY - 4 || y < vh * 0.6) header.classList.remove('is-hidden');
         }
-    });
+        lastY = y;
 
-    // Efecto en los inputs del formulario
-    const formInputs = contactForm.querySelectorAll('input, textarea');
-    formInputs.forEach(input => {
-        input.addEventListener('focus', function() {
-            this.parentElement.style.transform = 'translateY(-2px)';
-        });
-
-        input.addEventListener('blur', function() {
-            this.parentElement.style.transform = 'translateY(0)';
-        });
-    });
-}
-
-// Contador para animación de números (si quieres agregar estadísticas)
-function animateCounter(element, target, duration = 2000) {
-    let start = 0;
-    const increment = target / (duration / 16);
-
-    const timer = setInterval(() => {
-        start += increment;
-        if (start >= target) {
-            element.textContent = target;
-            clearInterval(timer);
-        } else {
-            element.textContent = Math.floor(start);
-        }
-    }, 16);
-}
-
-// Prevenir comportamientos por defecto en ciertos elementos (excluye botones del modal)
-document.querySelectorAll('a[href="#"]:not(.modal-link-btn)').forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-    });
-});
-
-// Lazy loading para imágenes (cuando agregues imágenes reales)
-if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                if (img.dataset.src) {
-                    img.src = img.dataset.src;
-                    img.classList.add('loaded');
-                    observer.unobserve(img);
-                }
+        if (!reduce.matches) {
+            if (heroName) {
+                const p = clamp(y / vh, 0, 1);
+                heroName.style.transform = `scale(${(1 - 0.06 * p).toFixed(4)})`;
             }
-        });
-    });
+            if (footerName && main && footer) {
+                const shown = clamp((vh - main.getBoundingClientRect().bottom) / footer.offsetHeight, 0, 1);
+                footerName.style.transform = `scale(${(0.94 + 0.06 * shown).toFixed(4)})`;
+            }
+        }
+    }
 
-    document.querySelectorAll('img[data-src]').forEach(img => {
-        imageObserver.observe(img);
-    });
-}
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
 
-// Smooth scroll mejorado
-document.querySelectorAll('a[href^="#"]:not(.modal-link-btn)').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
+    /* ---------- Sección actual en la navegación ---------- */
 
-        if (href !== '#' && href !== '') {
-            e.preventDefault();
-            const target = document.querySelector(href);
-
-            if (target) {
-                const navHeight = navbar.offsetHeight;
-                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
+    if ('IntersectionObserver' in window) {
+        const links = $$('.nav a');
+        const sections = ['trabajo', 'sobre-mi', 'contacto'].map((id) => document.getElementById(id));
+        const current = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                links.forEach((a) => {
+                    if (a.getAttribute('href') === `#${e.target.id}`) a.setAttribute('aria-current', 'true');
+                    else a.removeAttribute('aria-current');
                 });
-            }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach((s) => s && current.observe(s));
+    }
+
+    /* ---------- Menú en el celular ---------- */
+
+    function setMenu(open) {
+        menu.classList.toggle('is-open', open);
+        menu.setAttribute('aria-hidden', String(!open));
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuLabel.textContent = open ? 'Cerrar' : 'Menú';
+        doc.classList.toggle('is-locked', open);
+        doc.classList.toggle('menu-open', open);
+        if (open) {
+            header.classList.remove('is-hidden');
+            $('a', menu).focus({ preventScroll: true });
+        } else {
+            update();
+        }
+    }
+
+    menuBtn.addEventListener('click', () => {
+        const open = !menu.classList.contains('is-open');
+        setMenu(open);
+        if (!open) menuBtn.focus({ preventScroll: true });
+    });
+    $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+            setMenu(false);
+            menuBtn.focus({ preventScroll: true });
         }
     });
-});
+    window.matchMedia('(min-width: 721px)').addEventListener('change', (m) => {
+        if (m.matches && menu.classList.contains('is-open')) setMenu(false);
+    });
 
-// Inicialización cuando el DOM esté completamente cargado
-document.addEventListener('DOMContentLoaded', () => {
-    console.log('Portfolio cargado correctamente');
+    /* ---------- Visor de imágenes ---------- */
 
-    // Añadir animación de entrada inicial
-    document.body.style.opacity = '0';
-    setTimeout(() => {
-        document.body.style.transition = 'opacity 0.5s ease';
-        document.body.style.opacity = '1';
-    }, 100);
-});
+    const dlg = $('#lightbox');
+    const lbImg = $('#lb-img');
+    const lbCap = $('#lb-cap');
+    const lbCount = $('#lb-count');
+    let items = [];
+    let index = 0;
+    let opener = null;
+    let swapToken = 0;
 
-// Manejo de errores global
-window.addEventListener('error', (e) => {
-    console.error('Error en el portfolio:', e.error);
-});
+    function collect(group) {
+        return $$(`[data-zoom][data-group="${group}"]`).map((btn) => {
+            const img = $('img', btn);
+            const cap = $('figcaption', btn.closest('figure'));
+            return { btn, src: img.currentSrc || img.src, alt: img.alt, cap: cap ? cap.textContent.trim() : '' };
+        });
+    }
+
+    function show(i, instant) {
+        index = (i + items.length) % items.length;
+        const it = items[index];
+        const token = ++swapToken;
+        const apply = () => {
+            if (token !== swapToken) return;
+            lbImg.src = it.src;
+            lbImg.alt = it.alt;
+            lbCap.textContent = it.cap;
+            lbCount.textContent = `${index + 1} / ${items.length}`;
+            lbImg.classList.remove('is-swapping');
+            [index + 1, index - 1].forEach((n) => {
+                const p = items[(n + items.length) % items.length];
+                if (p) new Image().src = p.src;
+            });
+        };
+        if (instant || reduce.matches) {
+            apply();
+        } else {
+            lbImg.classList.add('is-swapping');
+            setTimeout(apply, 130);
+        }
+    }
+
+    function openLb(btn) {
+        opener = btn;
+        items = collect(btn.dataset.group);
+        const start = items.findIndex((it) => it.btn === btn);
+        dlg.classList.remove('is-closing');
+        dlg.showModal();
+        doc.classList.add('is-locked');
+        show(start < 0 ? 0 : start, true);
+    }
+
+    function closeLb() {
+        if (!dlg.open || dlg.classList.contains('is-closing')) return;
+        if (reduce.matches) { dlg.close(); return; }
+        dlg.classList.add('is-closing');
+        setTimeout(() => dlg.close(), 140);
+    }
+
+    dlg.addEventListener('close', () => {
+        dlg.classList.remove('is-closing');
+        doc.classList.remove('is-locked');
+        if (opener) opener.focus({ preventScroll: true });
+    });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeLb(); });
+    dlg.addEventListener('click', (e) => {
+        if (e.target === dlg || e.target.classList.contains('lb-stage')) closeLb();
+    });
+    $('[data-lb-close]').addEventListener('click', closeLb);
+    $('[data-lb-prev]').addEventListener('click', () => show(index - 1));
+    $('[data-lb-next]').addEventListener('click', () => show(index + 1));
+    dlg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(index - 1, true);
+        if (e.key === 'ArrowRight') show(index + 1, true);
+    });
+
+    let startX = 0;
+    let startY = 0;
+    const stage = $('.lb-stage', dlg);
+    stage.style.touchAction = 'pan-y';
+    stage.addEventListener('pointerdown', (e) => { startX = e.clientX; startY = e.clientY; });
+    stage.addEventListener('pointerup', (e) => {
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) show(index + (dx < 0 ? 1 : -1));
+    });
+
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-zoom]');
+        if (btn) openLb(btn);
+    });
+
+    /* ---------- Consulta ---------- */
+
+    const form = $('#brief');
+    if (form) {
+        const status = $('[data-status]', form);
+        const submit = $('[data-submit]', form);
+        const fallback = $('[data-fallback]', form);
+        const mailLink = $('[data-fallback-mail]', form);
+        const waLink = $('[data-fallback-wa]', form);
+        const email = 'violetapia2203@gmail.com';
+        const wa = '5491169807819';
+
+        const setStatus = (text, error) => {
+            status.textContent = text;
+            status.classList.toggle('is-error', Boolean(error));
+        };
+
+        $$('input, textarea', form).forEach((el) => {
+            el.addEventListener('input', () => el.closest('.field')?.classList.remove('is-invalid'));
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            fallback.hidden = true;
+            setStatus('');
+
+            const name = form.elements.name.value.trim();
+            const from = form.elements.email.value.trim();
+            const text = form.elements.message.value.trim();
+            const invalid = [];
+            if (!name) invalid.push(form.elements.name);
+            if (!form.elements.email.validity.valid || !from) invalid.push(form.elements.email);
+            if (!text) invalid.push(form.elements.message);
+
+            $$('.field', form).forEach((f) => f.classList.remove('is-invalid'));
+            if (invalid.length) {
+                invalid.forEach((el) => el.closest('.field').classList.add('is-invalid'));
+                invalid[0].focus();
+                setStatus('Completá tu nombre, un email válido y tu consulta.', true);
+                return;
+            }
+
+            const services = $$('input[name="service"]:checked', form).map((i) => i.value);
+            const message = (services.length ? `Servicios: ${services.join(', ')}\n\n` : '') + text;
+
+            submit.disabled = true;
+            setStatus('Enviando…');
+
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 9000);
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email: from, message }),
+                    signal: ctrl.signal
+                });
+                clearTimeout(timer);
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) throw new Error('send-failed');
+
+                form.reset();
+                setStatus(`Recibido. Te respondo a ${from}.`);
+            } catch (err) {
+                const body = `Hola Violeta, soy ${name} (${from}).\n\n${message}`;
+                mailLink.href = `mailto:${email}?subject=${encodeURIComponent('Consulta desde el portfolio')}&body=${encodeURIComponent(body)}`;
+                waLink.href = `https://wa.me/${wa}?text=${encodeURIComponent(body)}`;
+                fallback.hidden = false;
+                setStatus('No se pudo enviar desde acá.', true);
+            } finally {
+                submit.disabled = false;
+            }
+        });
+    }
+})();
