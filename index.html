@@ -1,57 +1,425 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio de Violeta Pía: diseño gráfico, identidad visual y experiencias culturales.">
-  <meta name="theme-color" content="#211d3a">
-  <title>Violeta Pía — Diseñadora gráfica</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Violeta Pía, diseñadora gráfica</title>
+    <meta name="description" content="Violeta Pía es diseñadora gráfica en Buenos Aires: branding, identidad visual y comunicación estratégica. Trabajo para el Centro Cultural Salamanca, el Museo Nacional de Bellas Artes y B•KINA. Identidad visual y redes de SecretarIA.">
+    <meta name="theme-color" content="#42251D">
+    <link rel="canonical" href="https://violetapia.vercel.app/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Violeta Pía, diseñadora gráfica">
+    <meta property="og:description" content="Branding, identidad visual y comunicación estratégica. Buenos Aires.">
+    <meta property="og:url" content="https://violetapia.vercel.app/">
+    <meta property="og:image" content="https://violetapia.vercel.app/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2342251D'/%3E%3Cpath d='M14 17h10l8 24 8-24h10L36 50h-8z' fill='%23F0E89F'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..900;1,400..800&family=Alex+Brush&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ready){document.documentElement.classList.remove('js')}},3000)</script>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div><div class="cursor-orb" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="wordmark" href="#inicio" aria-label="Ir al inicio">violeta<span>pía</span></a>
-    <nav aria-label="Navegación principal"><a href="#obra">Obra</a><a href="#perfil">Perfil</a><a href="#contacto">Contacto</a></nav>
-    <a class="availability" href="mailto:violetapia2203@gmail.com"><i></i> Disponible para colaborar</a>
-  </header>
-  <main>
-    <section class="hero" id="inicio">
-      <p class="kicker">Diseño gráfico / Buenos Aires / 2026</p>
-      <div class="hero-title-wrap"><h1>Diseño que<br><em>deja huella.</em></h1><span class="hero-index">01—</span></div>
-      <figure class="hero-art"><img src="images/violeta-editorial-collage.png" alt="Collage editorial de materiales, papel y color"><figcaption>Identidad / materia / intención</figcaption></figure>
-      <div class="hero-bottom"><p>Creo identidades visuales que transforman una idea en un universo reconocible, claro y con carácter.</p><a class="round-link" href="#obra" aria-label="Ver proyectos"><span>↓</span></a></div>
-      <div class="hero-stamp" aria-hidden="true"><span>VIOLETA PÍA · DISEÑO · VIOLETA PÍA · DISEÑO ·</span><b>✦</b></div>
-    </section>
-    <section class="marquee" aria-label="Especialidades"><div>IDENTIDAD VISUAL <b>✳</b> EDITORIAL <b>✳</b> SEÑALÉTICA <b>✳</b> EXPERIENCIAS DIGITALES <b>✳</b> IDENTIDAD VISUAL <b>✳</b> EDITORIAL <b>✳</b></div></section>
-    <section class="projects" id="obra" aria-labelledby="projects-title">
-      <div class="section-top"><p class="kicker">Selección de obra</p><h2 id="projects-title">Proyectos<br>con pulso propio.</h2><p class="section-copy">Cada proyecto nace de una pregunta distinta. El resultado: sistemas visuales que cuentan algo antes de decir una palabra.</p></div>
-      <article class="project project-salamanca" data-project="salamanca">
-        <a class="project-image" href="https://online.fliphtml5.com/visitor/aeyp/#p=1" target="_blank" rel="noopener" aria-label="Ver brandbook de Salamanca"><img src="images/salamanca-cover.jpg" alt="Identidad visual del Centro Cultural Salamanca" width="1200" height="800"><span class="image-label">Abrir caso ↗</span></a>
-        <div class="project-info"><div class="project-meta"><span>01</span><span>Branding · UX/UI</span><span>2025</span></div><h3>Somos<br><em>Salamanca</em></h3><p>Una nueva voz para un centro cultural con historia: cálida, contemporánea y hecha para convocar a nuevas generaciones.</p><div class="project-actions"><button class="text-link open-project" type="button">Ver la ficha <span>↗</span></button><a class="small-link" href="https://www.figma.com/proto/DhtUyjIGfVBBisLJV6RXvc/Salamanca?node-id=1-4&p=f&viewport=313%2C209%2C0.13&t=JWBuZchWzuxsmY3m-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A4&page-id=0%3A1" target="_blank" rel="noopener">App ↗</a><a class="small-link" href="https://www.figma.com/proto/DhtUyjIGfVBBisLJV6RXvc/Salamanca?node-id=28-3206&p=f&viewport=240%2C88%2C0.12&t=cGY0jYMcHUl8AbLD-1&scaling=scale-down&content-scaling=fixed&page-id=24%3A3189" target="_blank" rel="noopener">Web ↗</a></div></div>
-        <div class="project-orbit orbit-salamanca" aria-hidden="true">CULTURA · COMUNIDAD · MEMORIA ·</div>
-      </article>
-      <article class="project project-mnba" data-project="mnba">
-        <div class="project-info"><div class="project-meta"><span>02</span><span>Señalética · Editorial</span><span>2025</span></div><h3>Museo<br><em>en movimiento</em></h3><p>Un sistema de orientación que acompaña el recorrido, pone el arte al alcance y convierte cada decisión en una señal clara.</p><div class="project-actions"><button class="text-link open-project" type="button">Ver la ficha <span>↗</span></button><a class="small-link" href="https://online.fliphtml5.com/visitor/kxxq/#p=1" target="_blank" rel="noopener">Ver señalética ↗</a></div></div>
-        <a class="project-image" href="https://online.fliphtml5.com/visitor/kxxq/#p=1" target="_blank" rel="noopener" aria-label="Ver sistema de señalización del Museo Nacional de Bellas Artes"><img src="images/mnba-cover.jpg" alt="Sistema de señalización para el Museo Nacional de Bellas Artes" width="1200" height="800"><span class="image-label">Abrir caso ↗</span></a><div class="arrow-motif" aria-hidden="true">→</div>
-      </article>
-    </section>
-    <section class="practice-strip" aria-labelledby="practice-title">
-      <div><p class="kicker">También en movimiento</p><h2 id="practice-title">Una práctica que<br>sale del escritorio.</h2></div>
-      <div class="practice-list">
-        <article><span>01 / 2025</span><h3>BKINA</h3><p>Fundadora y diseñadora de marca. Identidad, dirección visual, contenido y posicionamiento para una marca propia de bikinis.</p></article>
-        <article><span>02 / 2024</span><h3>Benares</h3><p>Proyecto de rebranding: una identidad renovada y aplicaciones gráficas diseñadas para una marca con nueva energía.</p></article>
-        <article><span>03 / 2024</span><h3>Club San Fernando</h3><p>Fotografía deportiva: producción, selección y revelado de imágenes para contar el pulso del equipo.</p></article>
-      </div>
-    </section>
-    <section class="about" id="perfil"><figure class="about-image"><img src="images/violeta-portrait-original.jpg" alt="Retrato de Violeta Pía" width="3024" height="4032"></figure><div class="about-copy"><p class="kicker">Sobre la diseñadora</p><h2>Diseñar es<br><em>dar forma</em><br>a una intención.</h2><p class="lead">Soy Violeta Pía, diseñadora gráfica graduada en la Universidad de Palermo. Me interesa el diseño que escucha, que ordena y que hace que una marca se sienta imposible de confundir.</p><p>Combino mirada estratégica, sensibilidad tipográfica y una obsesión sana por los detalles para construir identidades, posicionamiento de marca y contenido digital que funcionan en el mundo real.</p><ul class="capabilities" aria-label="Herramientas"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Figma</li><li>Canva</li><li>Inglés intermedio</li></ul></div></section>
-    <section class="contact" id="contacto"><p class="kicker">¿Pensamos algo juntas?</p><h2>Una buena idea<br>merece <em>forma.</em></h2><div class="contact-row"><a class="contact-mail" href="mailto:violetapia2203@gmail.com">violetapia2203@gmail.com <span>↗</span></a><a class="contact-whatsapp" href="https://wa.me/5491169807819" target="_blank" rel="noopener">WhatsApp <span>→</span></a></div></section>
-  </main>
-  <footer><span>© Violeta Pía 2026</span><span>Tigre · Buenos Aires</span><a href="#inicio">Volver arriba ↑</a></footer>
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Cerrar">×</button><div class="dialog-number">Caso <span id="dialog-number">01</span></div><p class="kicker" id="dialog-type">Branding · UX/UI</p><h2 id="dialog-title">Somos Salamanca</h2><p class="dialog-description" id="dialog-description"></p><div class="dialog-data" id="dialog-data"></div><a id="dialog-link" class="dialog-cta" target="_blank" rel="noopener">Abrir proyecto ↗</a></dialog>
-  <script src="script.js"></script>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+        <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8.5 8.5 0 1 1 8.3 18.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.3-.3.8-.4 1 0l.9 2c.1.3-.5.9-.6 1.1.6 1.3 1.6 2.3 3 3 .3-.2.8-.9 1.1-.8l1.9.9c.3.2.2.9-.1 1.3-.6.8-1.7 1-2.7.7-3-.9-5-3-5.6-5.500-.2-1 .4-2 1.100-2.700z" fill="currentColor"/></symbol>
+        <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.3" fill="currentColor"/></symbol>
+        <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+    </svg>
+
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <div class="progress" aria-hidden="true"><span></span></div>
+
+    <header class="site-header" data-header>
+        <div class="bar">
+            <a class="brand" href="#inicio" aria-label="Violeta Pía, ir al inicio">Violeta Pía</a>
+            <ul class="nav" aria-label="Principal">
+                <li><a href="#sobre-mi">sobre mí</a></li>
+                <li><a href="#trabajo">proyectos</a></li>
+                <li><a href="#contacto">contacto</a></li>
+            </ul>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle><span data-menu-label>menú</span></button>
+        </div>
+    </header>
+
+    <div class="menu" id="menu" data-menu aria-hidden="true">
+        <ul class="menu-list">
+            <li><a href="#sobre-mi"><span>sobre mí</span><small>quién soy</small></a></li>
+            <li><a href="#secretaria"><span>secretarIA</span><small>identidad y redes</small></a></li>
+            <li><a href="#bkina"><span>b•kina</span><small>marca propia</small></a></li>
+            <li><a href="#salamanca"><span>somos salamanca</span><small>rebranding</small></a></li>
+            <li><a href="#mnba"><span>bellas artes</span><small>señalética</small></a></li>
+            <li><a href="#contacto"><span>contacto</span><small>hablemos</small></a></li>
+        </ul>
+        <p class="menu-foot"><a href="mailto:violetapia2203@gmail.com">violetapia2203@gmail.com</a></p>
+    </div>
+
+    <main class="site-main" id="contenido">
+
+        <section class="hero" id="inicio">
+            <div class="hero-body">
+                <div class="hero-copy">
+                    <h1 class="hero-title" aria-label="Violeta Pía, portfolio de diseño gráfico">
+                        <span class="line" aria-hidden="true"><span class="line-in">diseño gráfico</span></span>
+                        <span class="line line--big" aria-hidden="true"><span class="line-in">portfolio</span></span>
+                    </h1>
+                    <p class="signature hero-sign" aria-hidden="true">Violeta Pía</p>
+                    <p class="hero-sub">Identidades de marca y sistemas visuales que se sostienen en el tiempo.</p>
+                    <div class="hero-cta">
+                        <a class="btn btn--butter" href="#trabajo">ver mis proyectos <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+                        <a class="btn btn--ghost" href="#contacto">hablemos</a>
+                    </div>
+                </div>
+                <div class="hero-art">
+                    <figure class="stack stack--a" data-speed="0.1" style="background: #FFFFFF"><img src="images/portada/secretaria.webp" width="615" height="150" alt="Logo de SecretarIA" decoding="async"></figure>
+                    <figure class="stack stack--b" data-speed="0.07" style="background: #EEE3D1"><img src="images/portada/bkina.webp" width="690" height="186" alt="Logo de b•kina" decoding="async"></figure>
+                    <figure class="stack stack--c" data-speed="0.04" style="background: #F0EADC"><img src="images/portada/salamanca.webp" width="562" height="197" alt="Logo de Somos Salamanca" decoding="async"></figure>
+                    <figure class="stack stack--d" data-speed="0.01" style="background: #1FAAE0"><img src="images/portada/museo.svg" width="1400" height="399" alt="Logo del Museo Nacional de Bellas Artes" decoding="async"></figure>
+                </div>
+            </div>
+            <div class="stripes" aria-hidden="true"></div>
+        </section>
+
+        <section class="sheet sheet--butter about" id="sobre-mi" aria-labelledby="h-about">
+            <div class="split split--about">
+                <div class="split-copy">
+                    <h2 id="h-about"><span class="line"><span class="line-in">hola,</span></span><span class="line"><span class="line-in">soy violeta!</span></span></h2>
+                    <div class="about-id" data-reveal>
+                        <ul class="tools" aria-label="Herramientas">
+                            <li class="tool--ai"><abbr title="Adobe Illustrator">Ai</abbr></li><li class="tool--ps"><abbr title="Adobe Photoshop">Ps</abbr></li><li class="tool--id"><abbr title="Adobe InDesign">Id</abbr></li><li class="tool--fg"><abbr title="Figma" aria-label="Figma"><svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0Z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0Z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z"/></svg></abbr></li><li class="tool--cv"><abbr title="Canva">Cv</abbr></li>
+                        </ul>
+                        <p class="role"><strong>Diseñadora gráfica <em>branding e identidad visual</em></strong><span>Villa Nueva, Tigre. Buenos Aires</span></p>
+                    </div>
+                    <p class="lead" data-reveal>Diseñadora gráfica graduada, especializada en branding, identidad visual y comunicación estratégica. Cuento con experiencia en el desarrollo de sistemas de identidad, posicionamiento de marca, creación de contenido y gestión de redes sociales. Disfruto transformar ideas en soluciones visuales claras, funcionales y coherentes, creando experiencias que conecten con las personas y reflejen la esencia de cada proyecto.</p>
+                    <p class="grad" data-reveal><img src="images/logo-up.png" width="200" height="200" alt="" loading="lazy" decoding="async"><strong>Graduada en Diseño Gráfico</strong><span>Universidad de Palermo</span></p>
+                </div>
+                <div class="portrait">
+                    <div class="portrait-frame" data-reveal><img src="images/violeta-retrato.webp" width="1000" height="1250" alt="Retrato de Violeta Pía" loading="lazy" decoding="async"></div>
+                    <span class="bubble" data-speed="-0.16" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="sheet sheet--white index" id="trabajo" aria-labelledby="h-trabajo">
+            <div class="index-head">
+                <h2 id="h-trabajo"><span class="line"><span class="line-in">mis</span></span><span class="line"><span class="line-in">proyectos</span></span></h2>
+                <p class="lead" data-reveal>Cuatro identidades. Elegí por dónde empezar.</p>
+            </div>
+            <ul class="cards" data-stagger>
+                <li data-reveal>
+                    <a class="card" href="#secretaria">
+                        <span class="card-img"><img src="images/secretaria/mascota.webp" width="1600" height="1200" alt="" loading="lazy"></span>
+                        <span class="card-title">secretarIA</span>
+                        <span class="card-tag">Identidad visual y community manager</span>
+                        <span class="card-go" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+                    </a>
+                </li>
+                <li data-reveal>
+                    <a class="card" href="#bkina">
+                        <span class="card-img"><img src="images/bkina/producto-agua.webp" width="640" height="640" alt="" loading="lazy"></span>
+                        <span class="card-title">b•kina</span>
+                        <span class="card-tag">Emprendimiento de bikinis de autor</span>
+                        <span class="card-go" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+                    </a>
+                </li>
+                <li data-reveal>
+                    <a class="card" href="#salamanca">
+                        <span class="card-img"><img src="images/salamanca/merch.webp" width="1754" height="1240" alt="" loading="lazy"></span>
+                        <span class="card-title">somos salamanca</span>
+                        <span class="card-tag">Rebranding de un centro cultural</span>
+                        <span class="card-go" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+                    </a>
+                </li>
+                <li data-reveal>
+                    <a class="card" href="#mnba">
+                        <span class="card-img"><img src="images/mnba/fachada.webp" width="1060" height="842" alt="" loading="lazy"></span>
+                        <span class="card-title">bellas artes</span>
+                        <span class="card-tag">Señalética para el museo nacional</span>
+                        <span class="card-go" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <div class="drawer" data-drawer>
+        <section class="panel sheet--butter project" id="secretaria" aria-labelledby="h-secretaria" tabindex="-1">
+            <button class="btn btn--line btn--sm panel-close" type="button" data-panel-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg> cerrar</button>
+            <p class="panel-cat">Comunicación digital</p>
+            <div class="panel-body">
+            <div class="split">
+                <div class="split-copy">
+                    <h2 id="h-secretaria" class="logotype"><span class="line"><span class="line-in"><img src="images/secretaria/logotipo.webp" alt="SecretarIA" width="1400" height="334"></span></span></h2>
+                    <p class="project-sub" data-reveal>Asistente virtual con inteligencia artificial</p>
+                    <p class="lead" data-reveal>Diseño de identidad visual y piezas gráficas, creación de contenido y gestión de redes sociales para el posicionamiento de la marca.</p>
+                    <dl class="facts" data-reveal><div><dt>año</dt><dd>2026 — en curso</dd></div></dl>
+                    <div class="row-cta" data-reveal><a class="btn btn--fill" href="https://www.instagram.com/secretaria.ar/" target="_blank" rel="noopener">@secretaria.ar <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn--line" href="https://secretaria.ar/" target="_blank" rel="noopener">secretaria.ar <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                </div>
+                <div class="split-art">
+                    <figure class="art art--a" data-speed="0.1"><img src="images/secretaria/web.webp" width="1754" height="1096" alt="Sitio web de SecretarIA" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--b" data-speed="-0.08"><img src="images/secretaria/mascota.webp" width="1600" height="1200" alt="Mascota de SecretarIA" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--c" data-speed="0.05"><img src="images/secretaria/evolucion.webp" width="1600" height="533" alt="De la operadora telefónica a la asistente digital: la evolución de la recepción" loading="lazy" decoding="async"></figure>
+                </div>
+            </div>
+            <div class="ig" data-reveal>
+                <div class="ig-copy">
+                    <h3>sus redes</h3>
+                    <p class="lead">Soy su community manager. Recorré el perfil en el celular y tocá una publicación para verla.</p>
+                    <a class="btn btn--line" href="https://www.instagram.com/secretaria.ar/" target="_blank" rel="noopener">abrir en Instagram <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+                <div class="phone" data-phone data-user="secretaria.ar">
+                    <div class="phone-screen">
+                        <div class="ig-bar">
+                            <button type="button" class="ig-back" aria-label="Volver al perfil" hidden><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                            <p class="ig-title" aria-live="polite">secretaria.ar</p>
+                        </div>
+                        <div class="ig-scroll" data-lenis-prevent tabindex="0" role="region" aria-label="Instagram de SecretarIA">
+                            <div class="ig-home">
+                                <div class="ig-profile">
+                                    <img class="ig-avatar" src="images/secretaria/avatar.webp" width="200" height="200" alt="" loading="lazy" decoding="async">
+                                    <p class="ig-name">SecretarIA | Turnos y agenda con IA</p>
+                                    <p class="ig-bio">Soy SecretarIA, tu asistente con IA 🤖<br>💬 Respondo tus mensajes 24hs<br>🗓️ Organizo tus turnos y confirmo tus citas</p>
+                                </div>
+                                <ul class="ig-grid">
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-caos.webp" width="534" height="534" alt="Posteo: del caos al control, mensajes que se ordenan en una sola agenda" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-resuelto.webp" width="534" height="534" alt="Posteo: con SecretarIA consideralo resuelto, una pila de carpetas" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-lunes.webp" width="534" height="534" alt="Posteo: un lunes sin SecretarIA, una persona abrumada por las tareas pendientes" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-dos-lunes.webp" width="534" height="534" alt="Posteo: dos versiones del mismo lunes, antes y después de organizarse" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-lunes-con.webp" width="640" height="799" alt="Posteo: un lunes con SecretarIA, menos tiempo pendiente del celular" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DgLEqI4KYvd/"><img src="images/secretaria/ig-reel-comprobantes.webp" width="640" height="1138" alt="Reel: dejá de perseguir comprobantes, señas y horarios" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-central.webp" width="534" height="534" alt="Posteo: de la central telefónica a la agenda virtual de hoy" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DffdDQKKepk/"><img src="images/secretaria/ig-reel-facturas.webp" width="640" height="1138" alt="Reel: terminaste de atender y todavía faltan las facturas" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-sin-ayuda.webp" width="640" height="799" alt="Posteo: Sol hace todo sola, sin ayuda" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DfFzZYuqKg_/"><img src="images/secretaria/ig-reel-delegar.webp" width="640" height="1138" alt="Reel: cansado de responder WhatsApps y coordinar turnos" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-despues-de.webp" width="640" height="800" alt="Posteo: así se ve una persona después de responder 47 WhatsApps y coordinar 12 turnos" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-hola.webp" width="640" height="799" alt="Posteo: hola, soy SecretarIA, tu asistente virtual" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-que-puedo.webp" width="640" height="793" alt="Posteo: ¿qué puedo hacer por vos?" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/secretaria/ig-atiende.webp" width="640" height="799" alt="Posteo: vos seguí trabajando, SecretarIA atiende" loading="lazy" decoding="async" draggable="false"></button></li>
+                                </ul>
+                            </div>
+                            <ol class="ig-feed"></ol>
+                        </div>
+                    </div>
+                </div>
+            </div>            </div>
+        </section>
+
+        <section class="panel sheet--tint project" id="bkina" aria-labelledby="h-bkina" tabindex="-1">
+            <button class="btn btn--line btn--sm panel-close" type="button" data-panel-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg> cerrar</button>
+            <p class="panel-cat">Emprendimiento</p>
+            <div class="panel-body">
+            <div class="split split--flip">
+                <div class="split-art">
+                    <figure class="art art--a" data-speed="0.05"><img src="images/bkina/feria.webp" width="1200" height="900" alt="Mesa de B•KINA en una feria: abanicos, sobres con sorpresas, el logo calado y una bikini" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--b" data-speed="-0.05"><img src="images/bkina/tienda.webp" width="1400" height="756" alt="Portada de la tienda online de B•KINA" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--c" data-speed="0.07"><video src="images/bkina/abanico.mp4" poster="images/bkina/abanico.webp" width="960" height="540" muted loop playsinline preload="none" data-autoplay aria-label="Video del abanico de besos de B•KINA"></video></figure>
+                </div>
+                <div class="split-copy">
+                    <h2 id="h-bkina" class="logotype"><span class="line"><span class="line-in"><img src="images/bkina/logotipo.webp" alt="b•kina" width="1400" height="371"></span></span></h2>
+                    <p class="project-sub" data-reveal>Emprendimiento de bikinis de autor</p>
+                    <p class="lead" data-reveal>Marca creada y gestionada íntegramente por nosotras, abarcando diseño de producto, branding y comunicación.</p>
+                    <dl class="facts facts--ficha" data-reveal><div><dt>año</dt><dd>2025 — en curso</dd></div></dl>
+                    <div class="row-cta" data-reveal><a class="btn btn--fill" href="https://www.instagram.com/bkina.swimwear/" target="_blank" rel="noopener">@bkina.swimwear <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn--line" href="https://bkina.mitiendanube.com/" target="_blank" rel="noopener">tienda online <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                </div>
+            </div>
+            <div class="ig" data-reveal>
+                <div class="ig-copy">
+                    <h3>sus redes</h3>
+                    <p class="lead">Es nuestra marca. Recorré su Instagram en el celular y tocá una publicación para verla.</p>
+                    <a class="btn btn--line" href="https://www.instagram.com/bkina.swimwear/" target="_blank" rel="noopener">abrir en Instagram <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+                <div class="phone" data-phone data-user="bkina.swimwear" data-grid="tall">
+                    <div class="phone-screen">
+                        <div class="ig-bar">
+                            <button type="button" class="ig-back" aria-label="Volver al perfil" hidden><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                            <p class="ig-title" aria-live="polite">bkina.swimwear</p>
+                        </div>
+                        <div class="ig-scroll" data-lenis-prevent tabindex="0" role="region" aria-label="Instagram de b•kina">
+                            <div class="ig-home">
+                                <div class="ig-profile">
+                                    <img class="ig-avatar ig-avatar--full" src="images/bkina/ig/avatar.webp" width="150" height="150" alt="" loading="lazy" decoding="async">
+                                    <p class="ig-name">b•kina — bikinis de autor</p>
+                                    <p class="ig-bio">edición limitada<br>industria nacional 🌞<br>envíos a todo el país 📦<br>🛒 shop online ↓</p>
+                                    <a class="ig-link" href="https://bkina.mitiendanube.com/" target="_blank" rel="noopener">bkina.mitiendanube.com</a>
+                                </div>
+                                <ul class="ig-highlights">
+                                    <li><img src="images/bkina/ig/destacada-0.webp" width="150" height="150" alt="" loading="lazy" decoding="async" draggable="false">talles.</li>
+                                    <li><img src="images/bkina/ig/destacada-1.webp" width="150" height="150" alt="" loading="lazy" decoding="async" draggable="false">SALE.</li>
+                                    <li><img src="images/bkina/ig/destacada-2.webp" width="150" height="150" alt="" loading="lazy" decoding="async" draggable="false">#BkinaGirls.</li>
+                                    <li><img src="images/bkina/ig/destacada-3.webp" width="150" height="150" alt="" loading="lazy" decoding="async" draggable="false">cuidados.</li>
+                                </ul>
+                                <ul class="ig-grid">
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/00.webp" width="640" height="852" alt="Posteo: bikini terracota al sol en una reposera" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/Dd622YMoO1J/"><img src="images/bkina/ig/01.webp" width="640" height="1138" alt="Reel: sale de la temporada pasada" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DgStzisNWnG/"><img src="images/bkina/ig/02.webp" width="640" height="1136" alt="Reel: acompañame a hacer un pedido en tiempo récord" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/03.webp" width="640" height="791" alt="Posteo: la plata va y viene, pero la bkina que te gusta se agota" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DgIWOt8BNjh/"><img src="images/bkina/ig/04.webp" width="640" height="1136" alt="Reel: la satisfacción de preparar pedidos de algo que creaste" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/05.webp" width="640" height="791" alt="Posteo: tu próxima bkina te está llamando" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/06.webp" width="640" height="438" alt="Posteo: bikini terracota contra el cielo" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/07.webp" width="640" height="480" alt="Posteo: perchero lleno de bikinis" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/08.webp" width="640" height="791" alt="Posteo: showroom itinerante en Martínez" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DeuaHZ6IxNz/"><img src="images/bkina/ig/09.webp" width="640" height="1138" alt="Reel: tu plan favorito en el mundo" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DekjbK5vuWg/"><img src="images/bkina/ig/10.webp" width="640" height="1136" alt="Reel: unboxing de un pedido" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/11.webp" width="640" height="800" alt="Posteo: nuestro negocio está disponible" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/12.webp" width="640" height="800" alt="Posteo: cuando las señales son claras" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DeIYmQaInTr/"><img src="images/bkina/ig/13.webp" width="640" height="1136" alt="Reel: para cada ida a la playa, una bikini distinta" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DcPlNQ6Mzer/"><img src="images/bkina/ig/14.webp" width="640" height="1138" alt="Reel: faltan cuatro meses para volver a la playa" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/15.webp" width="640" height="853" alt="Posteo: en la orilla con un conjunto claro" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/16.webp" width="640" height="800" alt="Posteo: día de la mujer" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DVZcOWODy6j/"><img src="images/bkina/ig/17.webp" width="640" height="1138" alt="Reel: de noche con los abanicos" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DVJjFiCDvks/"><img src="images/bkina/ig/18.webp" width="640" height="1136" alt="Reel: lanzamiento de la web nueva" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DU-wpdmEalP/"><img src="images/bkina/ig/19.webp" width="640" height="1138" alt="Reel: el abanico con besos" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DU-xJ4wEW7d/"><img src="images/bkina/ig/20.webp" width="640" height="1138" alt="Reel: los dos abanicos nuevos" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DU8WMDYEUuB/"><img src="images/bkina/ig/21.webp" width="640" height="1138" alt="Reel: el abanico rosa" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/22.webp" width="640" height="800" alt="Posteo: flyer de la feria Street Market" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/23.webp" width="640" height="800" alt="Posteo: calendario de San Valentín" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DUqG5IkjFn5/"><img src="images/bkina/ig/24.webp" width="640" height="1136" alt="Reel: ideas de regalo, en la pileta" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DUlV4mcjgRD/"><img src="images/bkina/ig/25.webp" width="640" height="1136" alt="Reel: San Valentín y amor propio" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DUjgkTficTL/"><img src="images/bkina/ig/26.webp" width="640" height="1138" alt="Reel: San Valentín entre amigas" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/27.webp" width="640" height="853" alt="Posteo: tres chicas escaneando un afiche en la calle" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DULs9PkDrAY/"><img src="images/bkina/ig/28.webp" width="640" height="1136" alt="Reel: pegar afiches, el emprendimiento de verdad" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/29.webp" width="640" height="800" alt="Posteo: nosotras te engañamos a vos, caíste" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/30.webp" width="640" height="853" alt="Posteo: bikini marrón sobre una toalla" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/31.webp" width="640" height="853" alt="Posteo: bikini terracota flotando en el agua" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/32.webp" width="640" height="853" alt="Posteo: bikini rosa sobre un deck de madera" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell" data-reel="https://www.instagram.com/reel/DTlWr5NjzF7/"><img src="images/bkina/ig/33.webp" width="640" height="1136" alt="Reel: tateti b•kina con descuento" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/34.webp" width="640" height="853" alt="Posteo: primer drop, tres conjuntos" loading="lazy" decoding="async" draggable="false"></button></li>
+                                    <li><button type="button" class="ig-cell"><img src="images/bkina/ig/35.webp" width="640" height="800" alt="Posteo: calendario de lanzamiento, diciembre 2025" loading="lazy" decoding="async" draggable="false"></button></li>
+                                </ul>
+                            </div>
+                            <ol class="ig-feed"></ol>
+                        </div>
+                    </div>
+                </div>
+            </div>            </div>
+        </section>
+
+        <section class="panel sheet--orange project" id="salamanca" aria-labelledby="h-salamanca" tabindex="-1">
+            <button class="btn btn--line btn--sm panel-close" type="button" data-panel-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg> cerrar</button>
+            <p class="panel-cat">Branding</p>
+            <div class="panel-body">
+            <div class="split">
+                <div class="split-copy">
+                    <h2 id="h-salamanca" class="logotype"><span class="line"><span class="line-in"><img src="images/salamanca/logotipo-crema.webp" alt="Somos Salamanca" width="1400" height="478"></span></span></h2>
+                    <p class="project-sub" data-reveal>Rediseño de Identidad Visual para Centro Cultural Salamanca</p>
+                    <p class="lead" data-reveal>Una propuesta que mantiene la tradición desde una mirada contemporánea para atraer a las nuevas generaciones.</p>
+                    <blockquote class="quote" data-reveal><p>“Unión, comunidad, pertenencia.”</p></blockquote>
+                    <dl class="facts facts--ficha" data-reveal><div><dt>año</dt><dd>2025</dd></div></dl>
+                    <div class="row-cta" data-reveal><a class="btn btn--fill" href="https://www.figma.com/proto/DhtUyjIGfVBBisLJV6RXvc/Salamanca?node-id=1-4&amp;p=f&amp;viewport=313%2C209%2C0.13&amp;t=JWBuZchWzuxsmY3m-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A4&amp;page-id=0%3A1" target="_blank" rel="noopener">prototipo de la app <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn--line" href="https://www.figma.com/proto/DhtUyjIGfVBBisLJV6RXvc/Salamanca?node-id=28-3206&amp;p=f&amp;viewport=240%2C88%2C0.12&amp;t=cGY0jYMcHUl8AbLD-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=24%3A3189" target="_blank" rel="noopener">prototipo web <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                </div>
+                <div class="split-art">
+                    <figure class="art art--a" data-speed="0.1"><img src="images/salamanca/fachada.webp" width="1600" height="1133" alt="Ilustración de la fachada del Centro Salamanca, fundado en 1922" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--b" data-speed="-0.08"><img src="images/salamanca/campana.webp" width="1754" height="1240" alt="Afiches de la campaña publicitaria" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--c" data-speed="0.16"><img src="images/salamanca/papeleria-recorte.webp" width="1754" height="1106" alt="Papelería de Somos Salamanca: sobres, carpeta, folleto y tarjetas personales" loading="lazy" decoding="async"></figure>
+                </div>
+            </div>
+            <div class="mag" data-magazine data-src="images/salamanca/brandbook/" data-pages="35" data-sections="1:portada|2:presentación|4:apertura|6:índice|8:acerca del proyecto|10:concepto de marca|12:variables de marca|14:paleta y tipografías|16:papelería|18:merch|20:uniforme|22:señalética|24:revista Rincón|26:folleto y desplegable|28:app y web|30:Instagram|32:campaña publicitaria|34:contratapa">
+                <div class="deck-head">
+                    <h3>el brandbook <span class="num">35 páginas</span></h3>
+                    <div class="round-pair">
+                        <button class="btn btn--round btn--line" type="button" data-mag="-1" aria-label="Página anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button class="btn btn--round btn--fill" type="button" data-mag="1" aria-label="Página siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+                    </div>
+                </div>
+                <div class="mag-stage" tabindex="0" role="region" aria-label="Brandbook de Somos Salamanca para hojear. Usá las flechas del teclado.">
+                    <div class="mag-book"><img src="images/salamanca/brandbook/01.webp" width="1400" height="990" alt="Portada del brandbook de Somos Salamanca" loading="lazy" decoding="async"></div>
+                </div>
+                <div class="mag-foot">
+                    <p class="mag-where" aria-live="polite">portada</p>
+                    <input class="mag-range" type="range" min="0" max="17" value="0" aria-label="Ir a otra parte del brandbook">
+                    <button class="btn btn--line btn--sm mag-full" type="button">pantalla completa</button>
+                </div>
+            </div>            </div>
+        </section>
+
+        <section class="panel sheet--brown project" id="mnba" aria-labelledby="h-mnba" tabindex="-1">
+            <button class="btn btn--line btn--sm panel-close" type="button" data-panel-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg> cerrar</button>
+            <p class="panel-cat">Señalética</p>
+            <div class="panel-body">
+            <div class="split split--flip">
+                <div class="split-art">
+                    <figure class="art art--a" data-speed="0.05"><img src="images/mnba/senal-calle.webp" width="700" height="1138" alt="Señal exterior en la calle que indica el Ecoparque a 500 metros" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--b" data-speed="-0.04"><img src="images/mnba/mapa-recorrido.webp" width="830" height="582" alt="Mapa del recorrido desde Plaza Italia hasta el Museo Nacional de Bellas Artes" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--c" data-speed="-0.07"><img src="images/mnba/fachada-frente.webp" width="900" height="1032" alt="Fachada del Museo Nacional de Bellas Artes con las banderas de sus exposiciones" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="split-copy">
+                    <h2 id="h-mnba" class="logotype"><span class="line"><span class="line-in"><img src="images/mnba/logotipo.svg" alt="Museo Nacional de Bellas Artes" width="1400" height="399"></span></span></h2>
+                    <p class="project-sub" data-reveal>Sistema de señalización para el Museo Nacional de Bellas Artes</p>
+                    <p class="lead" data-reveal>Guía el recorrido del visitante hacia el museo y mejora su experiencia mediante un diseño claro y accesible.</p>
+                    <dl class="facts" data-reveal><div><dt>año</dt><dd>2024</dd></div></dl>
+                </div>
+            </div>
+            <div class="mag" data-magazine data-src="images/mnba/manual/" data-pages="47" data-sections="1:portada|2:índice|3:descripción del proyecto|4:evidencias del proceso|5:reflexión del proceso|6:partido conceptual|7:logo|8:paleta cromática|9:código tipográfico|10:código pictogramático|11:recorrido|12:puntos neurálgicos|13:puntos de interés|14:señales exteriores|25:sistema constructivo|26:materialidad|27:mapa del museo|28:señales interiores|39:sistema constructivo|40:materialidad|41:mockups|47:contratapa">
+                <div class="deck-head">
+                    <h3>el manual <span class="num">47 páginas</span></h3>
+                    <div class="round-pair">
+                        <button class="btn btn--round btn--line" type="button" data-mag="-1" aria-label="Página anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button class="btn btn--round btn--fill" type="button" data-mag="1" aria-label="Página siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+                    </div>
+                </div>
+                <div class="mag-stage" tabindex="0" role="region" aria-label="Manual de señalética del Museo Nacional de Bellas Artes para hojear. Usá las flechas del teclado.">
+                    <div class="mag-book"><img src="images/mnba/manual/01.webp" width="1240" height="1754" alt="Portada del manual del Museo Nacional de Bellas Artes" loading="lazy" decoding="async"></div>
+                </div>
+                <div class="mag-foot">
+                    <p class="mag-where" aria-live="polite">portada</p>
+                    <input class="mag-range" type="range" min="0" max="23" value="0" aria-label="Ir a otra parte del manual">
+                    <button class="btn btn--line btn--sm mag-full" type="button">pantalla completa</button>
+                </div>
+            </div>            </div>
+        </section>
+        </div>
+
+        <section class="sheet sheet--butter contact" id="contacto" aria-labelledby="h-contact">
+            <h2 id="h-contact"><span class="line"><span class="line-in">trabajemos</span></span><span class="line"><span class="line-in">juntos!</span></span></h2>
+            <p class="lead" data-reveal>Estoy abierta a nuevos proyectos, desafíos y oportunidades creativas. ¡Contactame!</p>
+            <ul class="contact-cards" data-reveal>
+                <li><a class="contact-card" href="mailto:violetapia2203@gmail.com">
+                    <span class="cc-icon" aria-hidden="true"><svg class="ico"><use href="#i-mail"/></svg></span>
+                    <span class="cc-go" aria-hidden="true"><svg class="ico"><use href="#i-out"/></svg></span>
+                    <span class="cc-label">escribime un mail</span>
+                    <span class="cc-value"><span>violetapia2203@gmail.com</span></span>
+                </a></li>
+                <li><a class="contact-card" href="https://wa.me/5491169807819" target="_blank" rel="noopener">
+                    <span class="cc-icon" aria-hidden="true"><svg class="ico"><use href="#i-wa"/></svg></span>
+                    <span class="cc-go" aria-hidden="true"><svg class="ico"><use href="#i-out"/></svg></span>
+                    <span class="cc-label">mandame un WhatsApp</span>
+                    <span class="cc-value"><span>+54 11 6980 7819</span></span>
+                </a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <div class="foot-last">
+            <p>© 2026 Violeta Pía. Villa Nueva, Tigre, Buenos Aires.</p>
+            <a class="btn btn--butter btn--sm" href="#inicio">volver arriba</a>
+        </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Imagen ampliada">
+        <div class="lb-stage">
+            <img class="lb-img" id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAACAkQBADs=">
+        </div>
+        <p class="lb-cap" id="lb-cap"></p>
+        <p class="lb-count num" id="lb-count"></p>
+        <button class="lb-btn lb-close" type="button" data-lb-close aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
