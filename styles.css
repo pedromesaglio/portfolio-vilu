@@ -499,7 +499,13 @@ html:not(.js) .panel-close { display: none; }
 .split--about { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
 .about h2 { color: var(--brown); }
 .about h2 .line:first-child { color: var(--orange); }
-.about .tools li { background: var(--white); }
+/* cada herramienta con los colores de su propio icono */
+.about .tools .tool--ai { background: #330000; color: #FF9A00; }
+.about .tools .tool--ps { background: #001E36; color: #31A8FF; }
+.about .tools .tool--id { background: #49021F; color: #FF3366; }
+.about .tools .tool--fg { background: #1E1E1E; }
+.about .tools .tool--fg svg { display: block; height: 24px; width: auto; }
+.about .tools .tool--cv { background: linear-gradient(135deg, #00C4CC, #7D2AE8); color: #FFFFFF; }
 .about-id { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; }
 .tools { display: flex; gap: 8px; }
 .tools li {
