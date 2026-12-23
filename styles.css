@@ -325,6 +325,10 @@ html:not(.js) .panel-close { display: none; }
 /* nombre de marca: respeta las mayúsculas de "IA" */
 .brand-case { text-transform: none; }
 /* Título con el logotipo original de la marca (su propia tipografía), no con la del portfolio */
+/* categoría y año van lado a lado; lo demás, en su propia fila */
+.facts--ficha { grid-template-columns: max-content minmax(0, 1fr); column-gap: 44px; }
+.facts--ficha > div:nth-child(n + 3) { grid-column: 1 / -1; }
+#salamanca .split-copy .lead { max-width: 25em; }
 .logotype { line-height: 0; }
 .logotype img { display: block; width: min(100%, 34rem); height: auto; }
 #h-bkina img { width: min(100%, 30rem); }   /* sin auriculares arriba: a igual ancho se vería más grande */
