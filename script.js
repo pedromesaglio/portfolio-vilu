@@ -1,96 +1,79 @@
 (() => {
     'use strict';
+    window.__ready = true;
 
     const doc = document.documentElement;
     const $ = (s, c = document) => c.querySelector(s);
     const $$ = (s, c = document) => [...c.querySelectorAll(s)];
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const header = $('[data-header]');
-    const heroName = $('[data-fit-hero]');
-    const footerName = $('[data-fit-footer]');
-    const footer = $('.site-footer');
-    const main = $('.site-main');
+    /* ---------- Scroll suave ---------- */
 
-    /* ---------- Nombre ajustado al ancho ---------- */
-
-    function fit(el) {
-        if (!el) return;
-        const probe = $('[data-fit-measure]', el);
-        if (!probe) return;
-        const holder = el.parentElement;
-        holder.style.setProperty('--fit', '100px');
-        const avail = el.clientWidth;
-        const w = probe.offsetWidth;
-        if (!avail || !w) return;
-        holder.style.setProperty('--fit', `${((avail / w) * 100 * 0.992).toFixed(2)}px`);
+    let lenis = null;
+    if (window.Lenis && !reduce) {
+        lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+        const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
+        requestAnimationFrame(loop);
     }
 
-    let fitQueued = false;
-    function fitAll() {
-        if (fitQueued) return;
-        fitQueued = true;
-        requestAnimationFrame(() => {
-            fitQueued = false;
-            fit(heroName);
-            fit(footerName);
-        });
+    function goTo(target) {
+        const top = target.id === 'inicio' ? 0 : target;
+        if (lenis) lenis.scrollTo(top, { duration: 1.4, easing: (x) => 1 - Math.pow(1 - x, 4) });
+        else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     }
 
-    fitAll();
-    if ('ResizeObserver' in window) {
-        const ro = new ResizeObserver(fitAll);
-        ro.observe($('.hero'));
-        ro.observe(footer);
-    } else {
-        window.addEventListener('resize', fitAll);
-    }
-
-    const fontsReady = (document.fonts && document.fonts.load)
-        ? Promise.race([
-            Promise.all([
-                document.fonts.load('800 100px "Bricolage Grotesque"'),
-                document.fonts.load('500 16px "Bricolage Grotesque"'),
-                document.fonts.load('400 20px Newsreader'),
-                document.fonts.load('italic 400 20px Newsreader')
-            ]),
-            new Promise((r) => setTimeout(r, 1200))
-        ])
-        : Promise.resolve();
-
-    fontsReady.then(() => {
-        fit(heroName);
-        fit(footerName);
-        doc.classList.add('ready');
+    document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]:not([data-fallback-mail]):not([data-fallback-wa])');
+        const target = a && a.hash && document.getElementById(a.hash.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        if (menu.classList.contains('is-open')) setMenu(false);
+        goTo(target);
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        history.replaceState(null, '', a.hash);
     });
 
-    /* ---------- Aparición al hacer scroll ---------- */
+    /* ---------- Entradas ---------- */
 
-    function setupReveal() {
-        if (reduce.matches || !('IntersectionObserver' in window)) return;
-        const vh = window.innerHeight;
-        const targets = $$('[data-reveal]').filter((el) => el.getBoundingClientRect().top > vh * 0.9);
-        targets.forEach((el) => el.classList.add('pending'));
+    const hero = $('.hero');
+    const heroReady = () => {
+        hero.classList.add('is-ready');
+        $$('.line', hero).forEach((l) => l.classList.add('is-in'));
+    };
+    const fonts = document.fonts
+        ? Promise.race([document.fonts.load('900 100px Montserrat'), new Promise((r) => setTimeout(r, 900))])
+        : Promise.resolve();
+    fonts.then(() => requestAnimationFrame(heroReady));
 
+    $$('[data-stagger]').forEach((list) => {
+        $$('[data-reveal]', list).forEach((el, i) => el.style.setProperty('--i', i));
+    });
+
+    const reveals = $$('[data-reveal], .sheet .line, .foot-mark');
+    if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
-            const visible = entries.filter((e) => e.isIntersecting);
-            visible.forEach((entry, i) => {
-                entry.target.style.setProperty('--d', `${Math.min(i, 5) * 70}ms`);
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
                 entry.target.classList.add('is-in');
                 io.unobserve(entry.target);
             });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-
-        targets.forEach((el) => io.observe(el));
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+        // Las líneas arrancan corridas dentro de su máscara: se observa la máscara, no el texto
+        reveals.forEach((el) => io.observe(el));
+    } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
     }
-    setupReveal();
+    // Al terminar de entrar, las líneas quedan libres para poder desplazarse
+    setTimeout(() => $$('.hero .line').forEach((l) => l.classList.add('is-free')), 1800);
 
-    /* ---------- Scroll: header, nombre y pie ---------- */
+    /* ---------- Efectos al scrollear: progreso, header, parallax ---------- */
 
-    const menu = $('[data-menu]');
-    const menuBtn = $('[data-menu-toggle]');
-    const menuLabel = $('[data-menu-label]');
+    const header = $('[data-header]');
+    const bar = $('.progress span');
+    const parallax = $$('[data-speed]');
+    const drifts = $$('h1, h2').filter((h) => h.querySelectorAll('.line').length === 2);
     let lastY = window.scrollY;
     let ticking = false;
 
@@ -98,83 +81,40 @@
         ticking = false;
         const y = window.scrollY;
         const vh = window.innerHeight;
+        const vw = doc.clientWidth;
+        const max = doc.scrollHeight - vh;
         const menuOpen = menu.classList.contains('is-open');
 
+        bar.style.transform = `scaleX(${max > 0 ? clamp(y / max, 0, 1).toFixed(4) : 0})`;
         header.classList.toggle('is-solid', y > 12 && !menuOpen);
-        header.classList.toggle('has-brand', y > vh * 0.45 || menuOpen);
+        header.classList.toggle('has-brand', y > vh * 0.6 || menuOpen);
         if (!menuOpen) {
-            if (y > lastY + 4 && y > vh * 0.6) header.classList.add('is-hidden');
-            else if (y < lastY - 4 || y < vh * 0.6) header.classList.remove('is-hidden');
+            if (y > lastY + 4 && y > vh * 0.8) header.classList.add('is-hidden');
+            else if (y < lastY - 4 || y < vh * 0.8) header.classList.remove('is-hidden');
         }
         lastY = y;
 
-        if (!reduce.matches) scrollEffects(y, vh);
-    }
-
-    /* ---------- Efectos ligados al scroll ---------- */
-
-    const heroLines = $$('.hero-line');
-    const heroAside = $('.hero-aside');
-    const covers = $$('.shot--hero').map((el) => ({ el, frame: $('.shot-btn', el), img: $('img', el) }));
-    const rows = $$('.row').map((el) => ({ el, figures: $$('.shot', el) }));
-    const bio = $('.about-lead');
-    let words = [];
-
-    if (bio && !reduce.matches) {
-        const parts = bio.textContent.trim().split(/\s+/);
-        bio.textContent = '';
-        words = parts.map((part, i) => {
-            const span = document.createElement('span');
-            span.textContent = part;
-            bio.append(span, i < parts.length - 1 ? ' ' : '');
-            return span;
+        if (reduce) return;
+        const scale = vw < 720 ? 0.45 : 1;
+        parallax.forEach((el) => {
+            const host = el.parentElement.getBoundingClientRect();
+            if (host.bottom < -300 || host.top > vh + 300) return;
+            // En la portada el desplazamiento arranca en cero
+            const offset = hero.contains(el) ? -y : host.top + host.height / 2 - vh / 2;
+            el.style.translate = `0 ${(offset * parseFloat(el.dataset.speed) * scale).toFixed(1)}px`;
         });
-    }
-
-    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-    // 0 cuando el borde superior entra por abajo, 1 tras recorrer "span" pantallas
-    const entered = (el, vh, span) => clamp((vh - el.getBoundingClientRect().top) / (vh * span), 0, 1);
-
-    function scrollEffects(y, vh) {
-        const vw = doc.clientWidth;
-
-        const h = clamp(y / (vh * 0.9), 0, 1);
-        if (heroLines.length === 2) {
-            heroLines[0].style.transform = `translateX(${(-0.11 * vw * h).toFixed(1)}px)`;
-            heroLines[1].style.transform = `translateX(${(0.14 * vw * h).toFixed(1)}px)`;
-        }
-        if (heroAside && vw > 720) {
-            heroAside.style.opacity = h > 0 ? clamp(1 - h * 1.6, 0, 1).toFixed(3) : '';
-        }
-
-        covers.forEach(({ el, frame, img }) => {
-            const e = easeOut(entered(el, vh, 0.85));
-            frame.style.clipPath = `inset(${((1 - e) * 9).toFixed(2)}% ${((1 - e) * 11).toFixed(2)}%)`;
-            img.style.transform = `scale(${(1.18 - 0.18 * e).toFixed(4)})`;
+        drifts.forEach((h) => {
+            const r = h.getBoundingClientRect();
+            if (r.bottom < -200 || r.top > vh + 200) return;
+            const p = h.tagName === 'H1'
+                ? clamp(y / vh, 0, 1)
+                : clamp((r.top + r.height / 2 - vh / 2) / (vh * 0.6), -1, 1);
+            // Los h2 nunca se mueven más que el margen, para no cortarse
+            const amount = h.tagName === 'H1' ? vw * 0.07 : vw < 720 ? 8 : 30;
+            const lines = h.querySelectorAll('.line');
+            lines[0].style.translate = `${(p * amount).toFixed(1)}px 0`;
+            lines[1].style.translate = `${(-p * amount * (h.tagName === 'H1' ? 0.5 : 1)).toFixed(1)}px 0`;
         });
-
-        rows.forEach(({ el, figures }) => {
-            const p = entered(el, vh, 0.7);
-            const e = easeOut(p);
-            figures.forEach((figure, i) => {
-                const lag = vw > 900 ? 56 + i * 56 : 48;
-                figure.style.transform = `translateY(${((1 - e) * lag).toFixed(1)}px)`;
-                figure.style.opacity = clamp(0.15 + p * 1.7, 0, 1).toFixed(3);
-            });
-        });
-
-        if (words.length) {
-            const r = bio.getBoundingClientRect();
-            const lit = clamp((vh * 0.88 - r.top) / (r.height + vh * 0.22), 0, 1) * words.length;
-            words.forEach((word, i) => {
-                word.style.opacity = (0.16 + 0.84 * clamp(lit - i, 0, 1)).toFixed(2);
-            });
-        }
-
-        if (footerName && main && footer) {
-            const shown = clamp((vh - main.getBoundingClientRect().bottom) / footer.offsetHeight, 0, 1);
-            footerName.style.transform = `translateY(${((1 - shown) * 42).toFixed(2)}%)`;
-        }
     }
 
     function onScroll() {
@@ -182,50 +122,28 @@
         ticking = true;
         requestAnimationFrame(update);
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
 
-    /* ---------- Sección actual en la navegación ---------- */
+    /* ---------- Menú ---------- */
 
-    if ('IntersectionObserver' in window) {
-        const links = $$('.nav a');
-        const sections = ['trabajo', 'sobre-mi', 'contacto'].map((id) => document.getElementById(id));
-        const current = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-                if (!e.isIntersecting) return;
-                links.forEach((a) => {
-                    if (a.getAttribute('href') === `#${e.target.id}`) a.setAttribute('aria-current', 'true');
-                    else a.removeAttribute('aria-current');
-                });
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        sections.forEach((s) => s && current.observe(s));
-    }
-
-    /* ---------- Menú en el celular ---------- */
+    const menu = $('[data-menu]');
+    const menuBtn = $('[data-menu-toggle]');
+    const menuLabel = $('[data-menu-label]');
 
     function setMenu(open) {
         menu.classList.toggle('is-open', open);
         menu.setAttribute('aria-hidden', String(!open));
         menuBtn.setAttribute('aria-expanded', String(open));
-        menuLabel.textContent = open ? 'Cerrar' : 'Menú';
+        menuLabel.textContent = open ? 'cerrar' : 'menú';
         doc.classList.toggle('is-locked', open);
         doc.classList.toggle('menu-open', open);
+        if (lenis) { if (open) lenis.stop(); else lenis.start(); }
         if (open) {
             header.classList.remove('is-hidden');
             $('a', menu).focus({ preventScroll: true });
-        } else {
-            update();
         }
+        update();
     }
-
-    menuBtn.addEventListener('click', () => {
-        const open = !menu.classList.contains('is-open');
-        setMenu(open);
-        if (!open) menuBtn.focus({ preventScroll: true });
-    });
-    $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && menu.classList.contains('is-open')) {
             setMenu(false);
@@ -234,6 +152,58 @@
     });
     window.matchMedia('(min-width: 721px)').addEventListener('change', (m) => {
         if (m.matches && menu.classList.contains('is-open')) setMenu(false);
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+
+    if ('IntersectionObserver' in window) {
+        const links = $$('.nav a');
+        const map = { salamanca: 'trabajo', mnba: 'trabajo', bkina: 'trabajo', trabajo: 'trabajo', 'sobre-mi': 'sobre-mi', contacto: 'contacto' };
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                links.forEach((a) => a.setAttribute('aria-current', String(a.hash === `#${map[e.target.id]}`)));
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        Object.keys(map).forEach((id) => spy.observe(document.getElementById(id)));
+    }
+
+    /* ---------- Carruseles: botones, arrastre y teclado ---------- */
+
+    $$('.deck').forEach((deck) => {
+        const track = $('.track', deck);
+        const move = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.75, behavior: reduce ? 'auto' : 'smooth' });
+        $$('[data-track]', deck).forEach((b) => b.addEventListener('click', () => move(Number(b.dataset.track))));
+        track.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+        });
+
+        let down = false;
+        let startX = 0;
+        let startLeft = 0;
+        let moved = 0;
+        track.addEventListener('pointerdown', (e) => {
+            if (e.pointerType !== 'mouse' || e.button !== 0) return;
+            down = true; moved = 0; startX = e.clientX; startLeft = track.scrollLeft;
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (!down) return;
+            const dx = e.clientX - startX;
+            moved = Math.max(moved, Math.abs(dx));
+            if (moved > 6) track.classList.add('is-drag');
+            track.scrollLeft = startLeft - dx;
+        });
+        window.addEventListener('pointerup', () => {
+            down = false;
+            track.classList.remove('is-drag');
+        });
+        // Arrastrar no debe abrir el visor
+        track.addEventListener('click', (e) => {
+            if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; }
+        }, true);
     });
 
     /* ---------- Visor de imágenes ---------- */
@@ -286,6 +256,7 @@
         dlg.classList.remove('is-closing');
         dlg.showModal();
         doc.classList.add('is-locked');
+        if (lenis) lenis.stop();
         show(start < 0 ? 0 : start, true);
     }
 
@@ -299,6 +270,7 @@
     dlg.addEventListener('close', () => {
         dlg.classList.remove('is-closing');
         doc.classList.remove('is-locked');
+        if (lenis) lenis.start();
         if (opener) opener.focus({ preventScroll: true });
     });
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeLb(); });

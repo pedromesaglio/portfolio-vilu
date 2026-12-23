@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Violeta Pía, diseñadora gráfica</title>
     <meta name="description" content="Violeta Pía es diseñadora gráfica en Buenos Aires: branding, identidad visual y comunicación estratégica. Trabajo para el Centro Cultural Salamanca, el Museo Nacional de Bellas Artes y BKINA.">
-    <meta name="theme-color" content="#ECECEE">
+    <meta name="theme-color" content="#42251D">
     <link rel="canonical" href="https://violetapia.vercel.app/">
 
     <meta property="og:type" content="website">
@@ -18,16 +18,13 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2318171B'/%3E%3Cpath d='M14 17h10l8 24 8-24h10L36 50h-8z' fill='%23ECECEE'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2342251D'/%3E%3Cpath d='M14 17h10l8 24 8-24h10L36 50h-8z' fill='%23F0E89F'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..900;1,400..800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script>
-        document.documentElement.classList.add('js');
-        setTimeout(function () { document.documentElement.classList.add('ready'); }, 2600);
-    </script>
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ready){document.documentElement.classList.remove('js')}},3000)</script>
 </head>
 <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -36,326 +33,430 @@
         <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
         <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8.5 8.5 0 1 1 8.3 18.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.3-.3.8-.4 1 0l.9 2c.1.3-.5.9-.6 1.1.6 1.3 1.6 2.3 3 3 .3-.2.8-.9 1.1-.8l1.9.9c.3.2.2.9-.1 1.3-.6.8-1.7 1-2.7.7-3-.9-5-3-5.6-5.500-.2-1 .4-2 1.100-2.700z" fill="currentColor"/></symbol>
+        <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.3" fill="currentColor"/></symbol>
         <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
     </svg>
 
     <a class="skip" href="#contenido">Saltar al contenido</a>
+    <div class="progress" aria-hidden="true"><span></span></div>
 
     <header class="site-header" data-header>
         <div class="bar">
             <a class="brand" href="#inicio" aria-label="Violeta Pía, ir al inicio">Violeta Pía</a>
-            <nav class="nav" aria-label="Principal">
-                <a href="#trabajo">Trabajo</a>
-                <a href="#sobre-mi">Sobre mí</a>
-                <a href="#contacto">Contacto</a>
-            </nav>
-            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-                <span data-menu-label>Menú</span>
-            </button>
+            <ul class="nav" aria-label="Principal">
+                <li><a href="#trabajo">trabajo</a></li>
+                <li><a href="#sobre-mi">sobre mí</a></li>
+                <li><a href="#contacto">contacto</a></li>
+            </ul>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle><span data-menu-label>menú</span></button>
         </div>
     </header>
 
     <div class="menu" id="menu" data-menu aria-hidden="true">
-        <nav class="menu-nav" aria-label="Menú">
-            <a href="#trabajo">Trabajo</a>
-            <a href="#sobre-mi">Sobre mí</a>
-            <a href="#contacto">Contacto</a>
-        </nav>
+        <ul class="menu-list">
+            <li><a href="#salamanca"><span>somos salamanca</span><small>rebranding</small></a></li>
+            <li><a href="#mnba"><span>bellas artes</span><small>señalética</small></a></li>
+            <li><a href="#bkina"><span>bkina</span><small>marca propia</small></a></li>
+            <li><a href="#sobre-mi"><span>sobre mí</span><small>quién soy</small></a></li>
+            <li><a href="#recorrido"><span>recorrido</span><small>2023 a 2025</small></a></li>
+            <li><a href="#contacto"><span>contacto</span><small>hablemos</small></a></li>
+        </ul>
         <p class="menu-foot"><a href="mailto:violetapia2203@gmail.com">violetapia2203@gmail.com</a></p>
     </div>
 
     <main class="site-main" id="contenido">
 
         <section class="hero" id="inicio">
-            <p class="hero-meta">
-                <span>Diseñadora gráfica</span>
-                <span>Buenos Aires</span>
-            </p>
-            <h1 class="hero-name" data-fit-hero aria-label="Violeta Pía, diseñadora gráfica">
-                <span class="hero-line" aria-hidden="true"><span class="hero-word" data-fit-measure>Violeta</span></span>
-                <span class="hero-line" aria-hidden="true"><span class="hero-word">Pía</span></span>
-            </h1>
-            <div class="hero-aside">
-                <p>Diseño identidades de marca y sistemas visuales que se sostienen en el tiempo.</p>
-                <a class="btn btn--primary" href="#trabajo">Ver el trabajo <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
-            </div>
-        </section>
-
-        <section class="work" id="trabajo" aria-labelledby="work-title">
-            <h2 class="h2" id="work-title" data-reveal>Tres sistemas de identidad</h2>
-
-            <article class="project" id="salamanca" aria-labelledby="t-salamanca">
-                <header class="project-head" data-reveal>
-                    <h3 class="h3" id="t-salamanca">Centro Cultural Salamanca</h3>
-                    <p class="project-kind">Rebranding · 2025</p>
-                </header>
-
-                <figure class="shot shot--hero">
-                    <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: portada del brandbook">
-                        <img src="images/salamanca/cover.webp" width="1754" height="1240" alt="Portada del brandbook de Somos Salamanca: el signo en forma de flor y el logotipo en rojo sobre fondo crema" decoding="async">
-                    </button>
-                    <figcaption>Portada del brandbook</figcaption>
-                </figure>
-
-                <div class="project-body">
-                    <p class="project-lead" data-reveal>Una propuesta que mantiene la tradición desde una mirada contemporánea para atraer a las nuevas generaciones. El concepto de marca: unión, comunidad, pertenencia.</p>
-                    <dl class="facts" data-reveal>
-                        <div><dt>Cliente</dt><dd>Centro Cultural Salamanca</dd></div>
-                        <div><dt>Año</dt><dd>2025</dd></div>
-                        <div><dt>Alcance</dt><dd>Identidad visual, papelería, merch, uniforme, señalética, editorial, app y web, redes y campaña</dd></div>
-                        <div><dt>Tipografías</dt><dd>Helvetica y Coolvetica</dd></div>
-                    </dl>
-                    <ul class="links" data-reveal>
-                        <li><a class="link" href="https://www.figma.com/proto/DhtUyjIGfVBBisLJV6RXvc/Salamanca?node-id=1-4&amp;p=f&amp;viewport=313%2C209%2C0.13&amp;t=JWBuZchWzuxsmY3m-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A4&amp;page-id=0%3A1" target="_blank" rel="noopener">Prototipo de la app <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-                        <li><a class="link" href="https://www.figma.com/proto/DhtUyjIGfVBBisLJV6RXvc/Salamanca?node-id=28-3206&amp;p=f&amp;viewport=240%2C88%2C0.12&amp;t=cGY0jYMcHUl8AbLD-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=24%3A3189" target="_blank" rel="noopener">Prototipo web <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+            <div class="hero-body">
+                <div class="hero-copy">
+                    <h1 class="hero-title" aria-label="Violeta Pía, portfolio de diseño gráfico">
+                        <span class="line" aria-hidden="true"><span class="line-in">diseño gráfico</span></span>
+                        <span class="line line--big" aria-hidden="true"><span class="line-in">portfolio</span></span>
+                    </h1>
+                    <p class="signature hero-sign" aria-hidden="true">Violeta Pía</p>
+                    <p class="hero-sub">Identidades de marca y sistemas visuales que se sostienen en el tiempo.</p>
+                    <div class="hero-cta">
+                        <a class="btn btn--butter" href="#trabajo">ver el trabajo <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+                        <a class="btn btn--ghost" href="#contacto">hablemos</a>
+                    </div>
+                    <ul class="socials">
+                        <li><a href="https://wa.me/5491169807819" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+                        <li><a href="mailto:violetapia2203@gmail.com" aria-label="Email"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+                        <li><a href="https://www.instagram.com/bkina.swimwear/" target="_blank" rel="noopener" aria-label="Instagram de BKINA, mi marca"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a></li>
                     </ul>
                 </div>
+                <div class="hero-art">
+                    <figure class="stack stack--a" data-speed="0.12"><img src="images/salamanca/merch.webp" width="1754" height="1240" alt="Merch de Somos Salamanca: llaveros, castañuelas, mate y mat de yoga" decoding="async"></figure>
+                    <figure class="stack stack--b" data-speed="-0.1"><img src="images/mnba/fachada.webp" width="1060" height="842" alt="Señalética del Museo Nacional de Bellas Artes frente a la fachada" decoding="async"></figure>
+                    <figure class="stack stack--c" data-speed="0.2"><img src="images/bkina/primer-drop.webp" width="640" height="640" alt="Pieza de lanzamiento de BKINA" decoding="async"></figure>
+                </div>
+            </div>
+            <div class="stripes" aria-hidden="true"></div>
+        </section>
 
-                <div class="rows">
-                    <div class="row row--2">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: variables de marca"><img src="images/salamanca/variables.webp" width="1754" height="1240" alt="Variables de marca: isologotipo, signo y logotipo de Somos Salamanca" loading="lazy" decoding="async"></button>
+        <section class="sheet sheet--white index" id="trabajo" aria-labelledby="h-trabajo">
+            <div class="index-head">
+                <h2 id="h-trabajo"><span class="line"><span class="line-in">lo que</span></span><span class="line"><span class="line-in">hago</span></span></h2>
+                <p class="lead" data-reveal>Tres identidades y la persona detrás. Elegí por dónde empezar.</p>
+            </div>
+            <ul class="cards" data-stagger>
+                <li data-reveal>
+                    <a class="card" href="#salamanca">
+                        <span class="card-img card-img--left"><img src="images/salamanca/cover.webp" width="1754" height="1240" alt="" loading="lazy"></span>
+                        <span class="card-title">somos salamanca</span>
+                        <span class="card-tag">Rebranding de un centro cultural</span>
+                        <span class="card-go" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+                    </a>
+                </li>
+                <li data-reveal>
+                    <a class="card" href="#mnba">
+                        <span class="card-img"><img src="images/mnba/fachada.webp" width="1060" height="842" alt="" loading="lazy"></span>
+                        <span class="card-title">bellas artes</span>
+                        <span class="card-tag">Señalética para el museo nacional</span>
+                        <span class="card-go" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+                    </a>
+                </li>
+                <li data-reveal>
+                    <a class="card" href="#bkina">
+                        <span class="card-img"><img src="images/bkina/producto-agua.webp" width="640" height="640" alt="" loading="lazy"></span>
+                        <span class="card-title">bkina</span>
+                        <span class="card-tag">Mi marca de bikinis de autor</span>
+                        <span class="card-go" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+                    </a>
+                </li>
+                <li data-reveal>
+                    <a class="card" href="#sobre-mi">
+                        <span class="card-img"><img src="images/violeta-retrato.webp" width="1000" height="1250" alt="" loading="lazy"></span>
+                        <span class="card-title">sobre mí</span>
+                        <span class="card-tag">Quién soy y cómo trabajo</span>
+                        <span class="card-go" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="sheet sheet--butter project" id="salamanca" aria-labelledby="h-salamanca">
+            <div class="split">
+                <div class="split-copy">
+                    <h2 id="h-salamanca"><span class="line"><span class="line-in">somos</span></span><span class="line"><span class="line-in">salamanca</span></span></h2>
+                    <p class="lead" data-reveal>Rebranding del Centro Cultural Salamanca: mantiene la tradición desde una mirada contemporánea para atraer a las nuevas generaciones.</p>
+                    <blockquote class="quote" data-reveal><p>“Unión, comunidad, pertenencia.”</p></blockquote>
+                    <dl class="facts" data-reveal><div><dt>año</dt><dd>2025</dd></div><div><dt>alcance</dt><dd>Identidad visual, papelería, merch, uniforme, señalética, editorial, app y web, redes y campaña</dd></div><div><dt>tipografías</dt><dd>Helvetica y Coolvetica</dd></div></dl>
+                    <div class="row-cta" data-reveal><a class="btn btn--fill" href="https://www.figma.com/proto/DhtUyjIGfVBBisLJV6RXvc/Salamanca?node-id=1-4&amp;p=f&amp;viewport=313%2C209%2C0.13&amp;t=JWBuZchWzuxsmY3m-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A4&amp;page-id=0%3A1" target="_blank" rel="noopener">prototipo de la app <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn--line" href="https://www.figma.com/proto/DhtUyjIGfVBBisLJV6RXvc/Salamanca?node-id=28-3206&amp;p=f&amp;viewport=240%2C88%2C0.12&amp;t=cGY0jYMcHUl8AbLD-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=24%3A3189" target="_blank" rel="noopener">prototipo web <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                </div>
+                <div class="split-art">
+                    <figure class="art art--a" data-speed="0.1"><img src="images/salamanca/uniforme.webp" width="1754" height="1240" alt="Uniforme del centro cultural" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--b" data-speed="-0.08"><img src="images/salamanca/campana.webp" width="1754" height="1240" alt="Afiches de la campaña publicitaria" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--c" data-speed="0.16"><img src="images/salamanca/app.webp" width="1754" height="1240" alt="Pantallas de la app" loading="lazy" decoding="async"></figure>
+                </div>
+            </div>
+            <div class="deck" data-reveal>
+                <div class="deck-head">
+                    <h3>el brandbook <span class="num">13 piezas</span></h3>
+                    <div class="round-pair">
+                        <button class="btn btn--round btn--line" type="button" data-track="-1" aria-label="Anteriores"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button class="btn btn--round btn--fill" type="button" data-track="1" aria-label="Siguientes"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+                    </div>
+                </div>
+                <ul class="track" tabindex="0" aria-label="el brandbook. Deslizá hacia los costados.">
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: portada del brandbook"><img src="images/salamanca/cover.webp" width="1754" height="1240" alt="Portada del brandbook de Somos Salamanca: el signo en forma de flor y el logotipo en rojo sobre fondo crema" loading="lazy" decoding="async" draggable="false"></button>
+                            <figcaption>Portada del brandbook</figcaption>
+                        </figure>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: variables de marca"><img src="images/salamanca/variables.webp" width="1754" height="1240" alt="Variables de marca: isologotipo, signo y logotipo de Somos Salamanca" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Variables de marca</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: paleta cromática y tipografías"><img src="images/salamanca/paleta.webp" width="1754" height="1240" alt="Paleta cromática en rojo, coral y amarillo, usos permitidos del signo y tipografías" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: paleta cromática y tipografías"><img src="images/salamanca/paleta.webp" width="1754" height="1240" alt="Paleta cromática en rojo, coral y amarillo, usos permitidos del signo y tipografías" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Paleta cromática y tipografías</figcaption>
                         </figure>
-                    </div>
-                    <div class="row row--3">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: papelería"><img src="images/salamanca/papeleria.webp" width="1754" height="1240" alt="Papelería: tarjetas, sobres y piezas impresas con el patrón de la marca" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: papelería"><img src="images/salamanca/papeleria.webp" width="1754" height="1240" alt="Papelería: tarjetas, sobres y piezas impresas con el patrón de la marca" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Papelería</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: merch"><img src="images/salamanca/merch.webp" width="1754" height="1240" alt="Merch: llaveros, castañuelas, un mate y un mat de yoga con el signo de la marca" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: merch"><img src="images/salamanca/merch.webp" width="1754" height="1240" alt="Merch: llaveros, castañuelas, un mate y un mat de yoga con el signo de la marca" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Merch</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: uniforme"><img src="images/salamanca/uniforme.webp" width="1754" height="1240" alt="Uniforme: traje, ropa deportiva y remera STAFF" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: uniforme"><img src="images/salamanca/uniforme.webp" width="1754" height="1240" alt="Uniforme: traje, ropa deportiva y remera STAFF" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Uniforme</figcaption>
                         </figure>
-                    </div>
-                    <div class="row row--2">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: señalética"><img src="images/salamanca/senaletica.webp" width="1754" height="1240" alt="Señalética: sistema de pictogramas con flechas para salón, baños y yoga, aplicado en el edificio" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: señalética"><img src="images/salamanca/senaletica.webp" width="1754" height="1240" alt="Señalética: sistema de pictogramas con flechas para salón, baños y yoga, aplicado en el edificio" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Señalética</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: revista Rincón"><img src="images/salamanca/revista.webp" width="1754" height="1240" alt="Revista Rincón: tapa y páginas interiores" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: revista Rincón"><img src="images/salamanca/revista.webp" width="1754" height="1240" alt="Revista Rincón: tapa y páginas interiores" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Revista Rincón</figcaption>
                         </figure>
-                    </div>
-                    <div class="row row--3">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: folleto y desplegable"><img src="images/salamanca/folleto.webp" width="1754" height="1240" alt="Folleto y desplegable con fotografías del centro y el signo de la marca" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: folleto y desplegable"><img src="images/salamanca/folleto.webp" width="1754" height="1240" alt="Folleto y desplegable con fotografías del centro y el signo de la marca" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Folleto y desplegable</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: app y web"><img src="images/salamanca/app-web.webp" width="1754" height="1240" alt="App y web: el sitio en notebook y en otros dispositivos" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: app y web"><img src="images/salamanca/app-web.webp" width="1754" height="1240" alt="App y web: el sitio en notebook y en otros dispositivos" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>App y web</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: pantallas de la app"><img src="images/salamanca/app.webp" width="1754" height="1240" alt="Pantallas de la app: ingreso, agenda y actividades" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: pantallas de la app"><img src="images/salamanca/app.webp" width="1754" height="1240" alt="Pantallas de la app: ingreso, agenda y actividades" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Pantallas de la app</figcaption>
                         </figure>
-                    </div>
-                    <div class="row row--2">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: perfil de Instagram"><img src="images/salamanca/instagram.webp" width="1754" height="1240" alt="Perfil de Instagram en tres teléfonos con publicaciones de la marca" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: perfil de Instagram"><img src="images/salamanca/instagram.webp" width="1754" height="1240" alt="Perfil de Instagram en tres teléfonos con publicaciones de la marca" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Instagram</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: campaña publicitaria"><img src="images/salamanca/campana.webp" width="1754" height="1240" alt="Campaña publicitaria: tres afiches sobre una pared con luz de ventana" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="salamanca" aria-label="Ampliar: campaña publicitaria"><img src="images/salamanca/campana.webp" width="1754" height="1240" alt="Campaña publicitaria: tres afiches sobre una pared con luz de ventana" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Campaña publicitaria</figcaption>
                         </figure>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sheet sheet--white project" id="mnba" aria-labelledby="h-mnba">
+            <div class="split split--flip">
+                <div class="split-art">
+                    <figure class="art art--photo" data-speed="0.08"><img src="images/mnba/fachada.webp" width="1060" height="842" alt="Fachada del Museo Nacional de Bellas Artes con un tótem del sistema de señalización" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--page" data-speed="-0.1"><img src="images/mnba/logo.webp" width="1241" height="1754" alt="Página del manual con el logo del museo" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="split-copy">
+                    <h2 id="h-mnba"><span class="line"><span class="line-in">bellas</span></span><span class="line"><span class="line-in">artes</span></span></h2>
+                    <p class="lead" data-reveal>Sistema de señalización para el Museo Nacional de Bellas Artes: guía el recorrido del visitante y mejora su experiencia con un diseño claro y accesible.</p>
+                    <dl class="facts" data-reveal><div><dt>año</dt><dd>2025</dd></div><div><dt>alcance</dt><dd>Logo, código pictogramático, señales exteriores e interiores, mapa del museo y mockups</dd></div><div><dt>tipografías</dt><dd>Gill Sans y Helvetica</dd></div></dl>
+                    <div class="row-cta" data-reveal><a class="btn btn--fill" href="https://online.fliphtml5.com/visitor/kxxq/#p=1" target="_blank" rel="noopener">manual completo, 47 páginas <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                </div>
+            </div>
+            <div class="deck" data-reveal>
+                <div class="deck-head">
+                    <h3>el manual <span class="num">11 piezas</span></h3>
+                    <div class="round-pair">
+                        <button class="btn btn--round btn--line" type="button" data-track="-1" aria-label="Anteriores"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button class="btn btn--round btn--fill" type="button" data-track="1" aria-label="Siguientes"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
                     </div>
                 </div>
-            </article>
-
-            <article class="project project--split" id="mnba" aria-labelledby="t-mnba">
-                <header class="project-head" data-reveal>
-                    <h3 class="h3" id="t-mnba">Museo Nacional de Bellas Artes</h3>
-                    <p class="project-kind">Sistema de señalización · 2025</p>
-                </header>
-
-                <figure class="shot shot--hero">
-                    <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: tótem sobre la fachada del museo">
-                        <img src="images/mnba/fachada.webp" width="1060" height="842" alt="Fachada del Museo Nacional de Bellas Artes con un tótem celeste del sistema de señalización en la vereda" decoding="async">
-                    </button>
-                    <figcaption>En contexto: fachada del museo</figcaption>
-                </figure>
-
-                <div class="project-body">
-                    <p class="project-lead" data-reveal>Guía el recorrido del visitante hacia el museo y mejora su experiencia mediante un diseño claro y accesible.</p>
-                    <dl class="facts" data-reveal>
-                        <div><dt>Cliente</dt><dd>Museo Nacional de Bellas Artes</dd></div>
-                        <div><dt>Año</dt><dd>2025</dd></div>
-                        <div><dt>Alcance</dt><dd>Logo, código pictogramático, señales exteriores e interiores, mapa del museo y mockups</dd></div>
-                        <div><dt>Tipografías</dt><dd>Gill Sans y Helvetica</dd></div>
-                    </dl>
-                    <ul class="links" data-reveal>
-                        <li><a class="link" href="https://online.fliphtml5.com/visitor/kxxq/#p=1" target="_blank" rel="noopener">Manual completo, 47 páginas <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-                    </ul>
-                </div>
-
-                <div class="rows">
-                    <div class="row row--4 row--page">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: logo"><img src="images/mnba/logo.webp" width="1241" height="1754" alt="Página del manual: el logo del museo, una hoja abstracta, y sus versiones" loading="lazy" decoding="async"></button>
+                <ul class="track" tabindex="0" aria-label="el manual. Deslizá hacia los costados.">
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: tótem sobre la fachada del museo"><img src="images/mnba/fachada.webp" width="1060" height="842" alt="Fachada del Museo Nacional de Bellas Artes con un tótem celeste del sistema de señalización en la vereda" loading="lazy" decoding="async" draggable="false"></button>
+                            <figcaption>En contexto: fachada del museo</figcaption>
+                        </figure>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: logo"><img src="images/mnba/logo.webp" width="1241" height="1754" alt="Página del manual: el logo del museo, una hoja abstracta, y sus versiones" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Logo</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: paleta cromática"><img src="images/mnba/paleta.webp" width="1241" height="1754" alt="Página del manual: paleta cromática principal y secundaria" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: paleta cromática"><img src="images/mnba/paleta.webp" width="1241" height="1754" alt="Página del manual: paleta cromática principal y secundaria" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Paleta cromática</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: código tipográfico"><img src="images/mnba/tipografia.webp" width="1241" height="1754" alt="Página del manual: código tipográfico con Gill Sans y Helvetica" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: código tipográfico"><img src="images/mnba/tipografia.webp" width="1241" height="1754" alt="Página del manual: código tipográfico con Gill Sans y Helvetica" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Código tipográfico</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: código pictogramático"><img src="images/mnba/pictogramas.webp" width="1241" height="1754" alt="Página del manual: código pictogramático con íconos de servicios y flechas" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: código pictogramático"><img src="images/mnba/pictogramas.webp" width="1241" height="1754" alt="Página del manual: código pictogramático con íconos de servicios y flechas" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Código pictogramático</figcaption>
                         </figure>
-                    </div>
-                    <div class="row row--4 row--page">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: señal direccional exterior"><img src="images/mnba/senal-exterior.webp" width="1241" height="1754" alt="Ficha técnica de la señal direccional exterior, con medidas y una figura humana como escala" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: señal direccional exterior"><img src="images/mnba/senal-exterior.webp" width="1241" height="1754" alt="Ficha técnica de la señal direccional exterior, con medidas y una figura humana como escala" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Señal direccional, exterior</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: tótem exterior"><img src="images/mnba/totem.webp" width="1241" height="1754" alt="Ficha técnica del tótem exterior, con medidas y una figura humana como escala" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: tótem exterior"><img src="images/mnba/totem.webp" width="1241" height="1754" alt="Ficha técnica del tótem exterior, con medidas y una figura humana como escala" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Tótem, exterior</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: señal identificadora de salas"><img src="images/mnba/senal-interior.webp" width="1241" height="1754" alt="Ficha técnica de las señales colgantes que identifican las salas, interior" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: señal identificadora de salas"><img src="images/mnba/senal-interior.webp" width="1241" height="1754" alt="Ficha técnica de las señales colgantes que identifican las salas, interior" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Señal de salas, interior</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: señal de piso"><img src="images/mnba/planta-baja.webp" width="1241" height="1754" alt="Ficha técnica de la señal informativa de piso, Planta baja, con una figura humana como escala" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: señal de piso"><img src="images/mnba/planta-baja.webp" width="1241" height="1754" alt="Ficha técnica de la señal informativa de piso, Planta baja, con una figura humana como escala" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Señal de piso, interior</figcaption>
                         </figure>
-                    </div>
-                    <div class="row row--2">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: señal en el parque"><img src="images/mnba/parque.webp" width="1090" height="774" alt="Mockup: una señal direccional celeste en una esquina arbolada, apuntando hacia el Ecoparque" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: señal en el parque"><img src="images/mnba/parque.webp" width="1090" height="774" alt="Mockup: una señal direccional celeste en una esquina arbolada, apuntando hacia el Ecoparque" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>En contexto: camino al museo</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: hall y escalera"><img src="images/mnba/escalera.webp" width="1144" height="856" alt="Mockup: señal colgante celeste junto a la escalera del hall del museo" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="mnba" aria-label="Ampliar: hall y escalera"><img src="images/mnba/escalera.webp" width="1144" height="856" alt="Mockup: señal colgante celeste junto a la escalera del hall del museo" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>En contexto: hall y escalera</figcaption>
                         </figure>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sheet sheet--orange project" id="bkina" aria-labelledby="h-bkina">
+            <div class="split">
+                <div class="split-copy">
+                    <h2 id="h-bkina"><span class="line"><span class="line-in">mi marca,</span></span><span class="line"><span class="line-in">bkina</span></span></h2>
+                    <p class="lead" data-reveal>Bikinis de autor. La fundé y la dirijo: identidad visual, redes sociales, contenido y posicionamiento.</p>
+                    <dl class="facts" data-reveal><div><dt>rol</dt><dd>Fundadora y diseñadora de marca</dd></div><div><dt>año</dt><dd>2025</dd></div></dl>
+                    <div class="row-cta" data-reveal><a class="btn btn--fill" href="https://www.instagram.com/bkina.swimwear/" target="_blank" rel="noopener">@bkina.swimwear <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn--line" href="https://bkina.mitiendanube.com/" target="_blank" rel="noopener">tienda online <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                </div>
+                <div class="split-art">
+                    <figure class="art art--a" data-speed="0.1"><img src="images/bkina/producto-flatlay.webp" width="640" height="640" alt="Bikini de BKINA sobre tela con sombrero de paja" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--b" data-speed="-0.08"><img src="images/bkina/san-valentin.webp" width="640" height="640" alt="Pieza de San Valentín" loading="lazy" decoding="async"></figure>
+                    <figure class="art art--c" data-speed="0.16"><img src="images/bkina/dia-de-la-mujer.webp" width="640" height="800" alt="Pieza del Día de la mujer" loading="lazy" decoding="async"></figure>
+                </div>
+            </div>
+            <div class="deck" data-reveal>
+                <div class="deck-head">
+                    <h3>las piezas <span class="num">8 piezas</span></h3>
+                    <div class="round-pair">
+                        <button class="btn btn--round btn--line" type="button" data-track="-1" aria-label="Anteriores"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button class="btn btn--round btn--fill" type="button" data-track="1" aria-label="Siguientes"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
                     </div>
                 </div>
-            </article>
-
-            <article class="project" id="bkina" aria-labelledby="t-bkina">
-                <header class="project-head" data-reveal>
-                    <h3 class="h3" id="t-bkina">BKINA</h3>
-                    <p class="project-kind">Marca propia · 2025</p>
-                </header>
-
-                <div class="project-body project-body--solo">
-                    <p class="project-lead" data-reveal>Marca de bikinis de autor que fundé y dirijo. Desarrollo y dirección de la identidad visual, gestión de redes sociales y creación de contenido.</p>
-                    <dl class="facts" data-reveal>
-                        <div><dt>Rol</dt><dd>Fundadora y diseñadora de marca</dd></div>
-                        <div><dt>Año</dt><dd>2025</dd></div>
-                        <div><dt>Alcance</dt><dd>Identidad visual, redes sociales, contenido y posicionamiento de marca</dd></div>
-                    </dl>
-                    <ul class="links" data-reveal>
-                        <li><a class="link" href="https://www.instagram.com/bkina.swimwear/" target="_blank" rel="noopener">@bkina.swimwear <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-                        <li><a class="link" href="https://bkina.mitiendanube.com/" target="_blank" rel="noopener">Tienda online <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-                    </ul>
-                </div>
-
-                <div class="rows">
-                    <div class="row row--4 row--square">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: calendario de lanzamiento"><img src="images/bkina/calendario.webp" width="640" height="640" alt="Calendario de diciembre de 2025 con el lanzamiento de BKINA marcado el día 22" loading="lazy" decoding="async"></button>
+                <ul class="track" tabindex="0" aria-label="las piezas. Deslizá hacia los costados.">
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: calendario de lanzamiento"><img src="images/bkina/calendario.webp" width="640" height="640" alt="Calendario de diciembre de 2025 con el lanzamiento de BKINA marcado el día 22" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Calendario de lanzamiento</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: primer drop"><img src="images/bkina/primer-drop.webp" width="640" height="640" alt="Tres bikinis sobre láminas y el texto 1st drop" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: primer drop"><img src="images/bkina/primer-drop.webp" width="640" height="640" alt="Tres bikinis sobre láminas y el texto 1st drop" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Primer drop</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: San Valentín"><img src="images/bkina/san-valentin.webp" width="640" height="640" alt="Calendario de febrero de 2026 con la pieza de San Valentín" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: San Valentín"><img src="images/bkina/san-valentin.webp" width="640" height="640" alt="Calendario de febrero de 2026 con la pieza de San Valentín" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>San Valentín</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: Día de la mujer"><img src="images/bkina/dia-de-la-mujer.webp" width="640" height="800" alt="Pieza del Día de la mujer con marco de sello postal sobre un fondo a rayas bordó" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: Día de la mujer"><img src="images/bkina/dia-de-la-mujer.webp" width="640" height="800" alt="Pieza del Día de la mujer con marco de sello postal sobre un fondo a rayas bordó" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Día de la mujer</figcaption>
                         </figure>
-                    </div>
-                    <div class="row row--4 row--square">
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: feria"><img src="images/bkina/feria.webp" width="640" height="640" alt="Afiche de una feria con bikinis y los abanicos de la marca" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: feria"><img src="images/bkina/feria.webp" width="640" height="640" alt="Afiche de una feria con bikinis y los abanicos de la marca" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Feria</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: promo"><img src="images/bkina/promo.webp" width="640" height="640" alt="Pieza de promoción con tipografía centrada sobre fondo rosado" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: promo"><img src="images/bkina/promo.webp" width="640" height="640" alt="Pieza de promoción con tipografía centrada sobre fondo rosado" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Promo</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: producto en el agua"><img src="images/bkina/producto-agua.webp" width="640" height="640" alt="Bikini color terracota flotando sobre el agua de una pileta" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: producto en el agua"><img src="images/bkina/producto-agua.webp" width="640" height="640" alt="Bikini color terracota flotando sobre el agua de una pileta" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Producto</figcaption>
                         </figure>
-                        <figure class="shot">
-                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: producto sobre tela"><img src="images/bkina/producto-flatlay.webp" width="640" height="640" alt="Bikini marrón sobre una tela blanca con un sombrero de paja" loading="lazy" decoding="async"></button>
+                    </li>
+                    <li class="slide">
+                        <figure>
+                            <button type="button" class="shot-btn" data-zoom data-group="bkina" aria-label="Ampliar: producto sobre tela"><img src="images/bkina/producto-flatlay.webp" width="640" height="640" alt="Bikini marrón sobre una tela blanca con un sombrero de paja" loading="lazy" decoding="async" draggable="false"></button>
                             <figcaption>Producto</figcaption>
                         </figure>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sheet sheet--white about" id="sobre-mi" aria-labelledby="h-about">
+            <div class="split split--about">
+                <div class="split-copy">
+                    <h2 id="h-about"><span class="line"><span class="line-in">hola,</span></span><span class="line"><span class="line-in">soy violeta!</span></span></h2>
+                    <div class="about-id" data-reveal>
+                        <ul class="tools" aria-label="Herramientas">
+                            <li><abbr title="Adobe Illustrator">Ai</abbr></li><li><abbr title="Adobe Photoshop">Ps</abbr></li><li><abbr title="Adobe InDesign">Id</abbr></li><li><abbr title="Figma">Fg</abbr></li><li><abbr title="Canva">Cv</abbr></li>
+                        </ul>
+                        <p class="role"><strong>Diseñadora gráfica <em>branding e identidad visual</em></strong><span>Villa Nueva, Tigre. Buenos Aires</span></p>
+                    </div>
+                    <p class="lead" data-reveal>Creo en el diseño como una herramienta para conectar personas, ideas y marcas. Combino creatividad y estrategia para construir identidades que no solo se ven bien, sino que comunican y generan valor.</p>
+                    <p class="body" data-reveal>Mi experiencia creando y gestionando <strong>proyectos propios</strong> me permitió comprender las marcas desde adentro: entender qué necesitan comunicar, a quién le hablan y cómo el <strong>diseño</strong> puede ayudarlas a crecer.</p>
+                </div>
+                <div class="portrait">
+                    <div class="portrait-frame" data-reveal><img src="images/violeta-retrato.webp" width="1000" height="1250" alt="Retrato de Violeta Pía" loading="lazy" decoding="async"></div>
+                    <span class="bubble" data-speed="-0.16" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+            </div>
+
+            <div class="deck deck--steps" id="recorrido">
+                <div class="deck-head">
+                    <h3>mi recorrido</h3>
+                    <div class="round-pair">
+                        <button class="btn btn--round btn--line" type="button" data-track="-1" aria-label="Paso anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button class="btn btn--round btn--fill" type="button" data-track="1" aria-label="Paso siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
                     </div>
                 </div>
-            </article>
-        </section>
-
-        <section class="about" id="sobre-mi" aria-labelledby="about-title">
-            <div class="about-grid">
-                <aside class="about-rail" data-reveal>
-                    <img class="portrait" src="images/violeta.png" width="425" height="425" alt="Retrato de Violeta Pía" loading="lazy" decoding="async">
-                    <dl class="facts facts--rail">
-                        <div><dt>Formación</dt><dd>Diseño Gráfico, Universidad de Palermo, 2023–2025. Recibida.</dd></div>
-                        <div><dt>Complementaria</dt><dd>Community Manager y Marketing Digital, 2023</dd></div>
-                        <div><dt>Base</dt><dd>Villa Nueva, Tigre. Buenos Aires, Argentina</dd></div>
-                        <div><dt>Idiomas</dt><dd>Inglés, nivel intermedio</dd></div>
-                    </dl>
-                </aside>
-                <div class="about-main">
-                    <h2 class="h4" id="about-title" data-reveal>Sobre mí</h2>
-                    <p class="about-lead">Creo en el diseño como una herramienta para conectar personas, ideas y marcas. Mi enfoque combina creatividad y estrategia, desarrollando identidades visuales que no solo se ven bien, sino que comunican, generan valor y construyen experiencias memorables.</p>
-                    <p class="about-body" data-reveal>Mi experiencia creando y gestionando proyectos propios me permitió comprender las marcas desde adentro: entender qué necesitan comunicar, a quién le hablan y cómo el diseño puede ayudarlas a crecer.</p>
-                </div>
-            </div>
-            <div class="about-grid">
-                <p class="about-label" data-reveal>Experiencia</p>
-                <ul class="record" data-reveal>
-                    <li><span>BKINA, fundadora y diseñadora de marca</span><span class="num">2025</span></li>
-                    <li><span>Benares, rediseño de identidad y aplicaciones gráficas</span><span class="num">2024</span></li>
-                    <li><span>Club San Fernando, fotografía deportiva</span><span class="num">2024</span></li>
-                </ul>
-                <p class="about-label" data-reveal>Herramientas</p>
-                <ul class="record record--cols" data-reveal>
-                    <li><span>Adobe Illustrator</span></li>
-                    <li><span>Adobe Photoshop</span></li>
-                    <li><span>Adobe InDesign</span></li>
-                    <li><span>Figma</span></li>
-                    <li><span>Canva</span></li>
-                </ul>
+                <ol class="track" tabindex="0" aria-label="Recorrido de Violeta. Deslizá hacia los costados.">
+                    <li class="step step--brown"><p class="step-year">2023</p><h4>empieza la carrera</h4><p>Diseño Gráfico en la Universidad de Palermo. El mismo año, el curso de Community Manager y Marketing Digital.</p></li>
+                    <li class="step step--butter"><p class="step-year">2024</p><h4>benares</h4><p>Rediseño de identidad visual y desarrollo de aplicaciones gráficas para la marca.</p></li>
+                    <li class="step step--orange"><p class="step-year">2024</p><h4>fotografía deportiva</h4><p>Producción, selección y revelado de fotos para el Club San Fernando.</p></li>
+                    <li class="step step--butter"><p class="step-year">2025</p><h4>bkina</h4><p>Fundo mi marca de bikinis: identidad, redes, contenido y posicionamiento.</p></li>
+                    <li class="step step--brown"><p class="step-year">2025</p><h4>dos instituciones</h4><p>El rebranding del Centro Cultural Salamanca y la señalética del Museo Nacional de Bellas Artes.</p></li>
+                    <li class="step step--orange"><p class="step-year">2025</p><h4>recibida</h4><p>Diseñadora gráfica por la Universidad de Palermo.</p></li>
+                </ol>
             </div>
         </section>
 
-        <section class="contact" id="contacto" aria-labelledby="contact-title">
-            <h2 class="h2" id="contact-title" data-reveal>Hablemos de tu marca</h2>
-            <p class="contact-lead" data-reveal>Contame qué estás armando y te respondo por mail o por WhatsApp.</p>
-
+        <section class="sheet sheet--butter contact" id="contacto" aria-labelledby="h-contact">
+            <h2 id="h-contact"><span class="line"><span class="line-in">trabajemos</span></span><span class="line"><span class="line-in">juntos!</span></span></h2>
+            <p class="lead" data-reveal>Contame qué estás armando y te respondo por mail o por WhatsApp.</p>
             <ul class="contact-rows" data-reveal>
                 <li><a class="row-link" href="mailto:violetapia2203@gmail.com"><span>violetapia2203@gmail.com</span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></li>
                 <li><a class="row-link" href="https://wa.me/5491169807819" target="_blank" rel="noopener"><span>+54 11 6980 7819</span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></li>
-                <li><span class="row-plain">Villa Nueva, Tigre. Buenos Aires</span></li>
             </ul>
-
             <form class="brief" id="brief" novalidate data-reveal>
-                <h3 class="brief-title">O dejame tu consulta acá</h3>
+                <h3 class="brief-title">o dejame tu consulta acá</h3>
                 <fieldset class="chips">
                     <legend>¿Qué necesitás? Podés elegir más de uno.</legend>
                     <label class="chip"><input type="checkbox" name="service" value="Identidad de marca"><span>Identidad de marca</span></label>
@@ -378,7 +479,7 @@
                     </div>
                 </div>
                 <div class="brief-actions">
-                    <button class="btn btn--primary" type="submit" data-submit>Enviar consulta</button>
+                    <button class="btn btn--brown" type="submit" data-submit>enviar consulta</button>
                     <p class="brief-status" role="status" aria-live="polite" data-status></p>
                 </div>
                 <div class="brief-fallback" data-fallback hidden>
@@ -392,41 +493,15 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="footer-cols">
-            <div>
-                <p class="col-title">Contacto</p>
-                <ul>
-                    <li><a href="mailto:violetapia2203@gmail.com">violetapia2203@gmail.com</a></li>
-                    <li><a href="https://wa.me/5491169807819" target="_blank" rel="noopener">+54 11 6980 7819</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="col-title">Navegar</p>
-                <ul>
-                    <li><a href="#trabajo">Trabajo</a></li>
-                    <li><a href="#sobre-mi">Sobre mí</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="col-title">Trabajo</p>
-                <ul>
-                    <li><a href="#salamanca">Centro Cultural Salamanca</a></li>
-                    <li><a href="#mnba">Museo Nacional de Bellas Artes</a></li>
-                    <li><a href="#bkina">BKINA</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="col-title">Dónde</p>
-                <ul>
-                    <li>Villa Nueva, Tigre</li>
-                    <li>Buenos Aires, Argentina</li>
-                </ul>
-            </div>
+    <footer class="foot">
+        <p class="foot-tag">¡Gracias por llegar hasta acá!</p>
+        <p class="sr-only">Violeta Pía</p>
+        <div class="foot-mark" aria-hidden="true"><span class="mk mk--1">v</span><span class="mk mk--2">i</span><span class="mk mk--3">o</span><span class="mk mk--4">l</span><span class="mk mk--5">e</span><span class="mk mk--6">t</span><span class="mk mk--7">a</span></div>
+        <p class="signature foot-sign" aria-hidden="true">Violeta Pía</p>
+        <div class="foot-last">
+            <p>© 2026 Violeta Pía. Villa Nueva, Tigre, Buenos Aires.</p>
+            <a class="btn btn--butter btn--sm" href="#inicio">volver arriba</a>
         </div>
-        <p class="footer-name" data-fit-footer aria-hidden="true"><span data-fit-measure>Violeta Pía</span></p>
-        <p class="footer-legal">© 2026 Violeta Pía</p>
     </footer>
 
     <dialog class="lightbox" id="lightbox" aria-label="Imagen ampliada">
@@ -440,6 +515,7 @@
         <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
     </dialog>
 
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
