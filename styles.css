@@ -236,6 +236,8 @@ h3 { font-size: var(--s-h3); }
 }
 .sheet--white { background: var(--white); }
 .sheet--butter { background: var(--butter); }
+.sheet--tint { background: var(--tint); }
+.sheet--brown { background: var(--brown); color: var(--butter); }
 .sheet--orange { background: var(--orange); color: var(--brown-deep); }
 
 /* Índice */
@@ -268,6 +270,46 @@ h3 { font-size: var(--s-h3); }
     .cards li:nth-child(4) .card:hover .card-go { background: var(--orange); color: var(--brown-deep); }
 }
 
+/* ---------- Vistas de proyecto ---------- */
+
+/* El color del texto va sin especificidad para que lo pise el de cada hoja */
+:where(dialog.view) { color: var(--brown); }
+dialog.view {
+    position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%;
+    margin: 0; border: 0; padding: 0; overflow: hidden auto; overscroll-behavior: contain;
+}
+dialog.view:not([open]) { display: none; }
+dialog.view:focus, dialog.view:focus-visible { outline: none; }
+dialog.view::backdrop { background: rgba(36, 16, 9, 0.28); animation: lb-in 0.4s ease both; }
+dialog.view.is-closing::backdrop { opacity: 0; transition: opacity 0.4s ease; }
+
+.view-close { position: sticky; top: 16px; z-index: 5; margin: 16px 0 0 var(--m); }
+.view-body { padding: clamp(24px, 3vw, 44px) var(--m) clamp(64px, 8vw, 120px); }
+.view .split-art { justify-self: center; width: min(100%, calc(100svh - 170px)); min-width: min(100%, 340px); }
+
+.sheet--orange .btn--fill:hover { background: var(--white); color: var(--brown); }
+.sheet--brown h2 { color: var(--butter); }
+.sheet--brown .btn--fill { background: var(--butter); color: var(--brown); }
+.sheet--brown .view-close { background: var(--brown); }
+.sheet--butter .view-close { background: var(--butter); }
+.sheet--orange .view-close { background: var(--orange); }
+.sheet--tint .view-close { background: var(--tint); }
+@media (hover: hover) and (pointer: fine) {
+    .sheet--brown .btn--fill:hover { background: var(--orange); color: var(--brown); }
+    .sheet--brown .btn--line:hover { background: var(--butter); border-color: var(--butter); color: var(--brown); }
+}
+
+/* Entrada del contenido, una vez que el color ya cubrió la pantalla */
+.js .view .art { opacity: 0; scale: 0.86; transition: opacity 0.4s var(--ease-out), scale 0.7s var(--ease-out); }
+.js .view.is-ready .art { opacity: 1; scale: 1; }
+.js .view.is-ready .art--b { transition-delay: 0.08s; }
+.js .view.is-ready .art--c { transition-delay: 0.16s; }
+.js .view.is-closing .view-body, .js .view.is-closing .view-close { opacity: 0; transition: opacity 0.14s ease; }
+
+/* Sin JavaScript los proyectos se leen uno debajo del otro */
+html:not(.js) dialog.view { display: block; position: static; height: auto; max-height: none; }
+html:not(.js) .view-close { display: none; }
+
 /* Splits y collages */
 .split { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 100px); align-items: center; }
 .split--flip { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
@@ -280,7 +322,7 @@ h3 { font-size: var(--s-h3); }
 .row-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .sheet--butter h2 { color: var(--brown); }
-.sheet--white.project h2 { color: var(--orange); }
+.sheet--tint h2 { color: var(--orange); }
 .sheet--orange h2 { color: var(--white); }
 .sheet--orange .facts dt { opacity: 1; }
 /* nombre de marca: respeta las mayúsculas de "IA" */

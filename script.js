@@ -29,6 +29,7 @@
         if (!target) return;
         e.preventDefault();
         if (menu.classList.contains('is-open')) setMenu(false);
+        if (target.matches('dialog.view')) { openView(target, true); return; }
         goTo(target);
         target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
@@ -51,7 +52,8 @@
         $$('[data-reveal]', list).forEach((el, i) => el.style.setProperty('--i', i));
     });
 
-    const reveals = $$('[data-reveal], .sheet .line, .foot-mark');
+    // Lo que está dentro de un proyecto entra cuando se abre su vista, no al scrollear
+    const reveals = $$('[data-reveal], .sheet .line, .foot-mark').filter((el) => !el.closest('.view'));
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -160,7 +162,7 @@
 
     if ('IntersectionObserver' in window) {
         const links = $$('.nav a');
-        const map = { salamanca: 'trabajo', mnba: 'trabajo', bkina: 'trabajo', secretaria: 'trabajo', trabajo: 'trabajo', 'sobre-mi': 'sobre-mi', contacto: 'contacto' };
+        const map = { trabajo: 'trabajo', 'sobre-mi': 'sobre-mi', contacto: 'contacto' };
         const spy = new IntersectionObserver((entries) => {
             entries.forEach((e) => {
                 if (!e.isIntersecting) return;
@@ -168,6 +170,134 @@
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
         Object.keys(map).forEach((id) => spy.observe(document.getElementById(id)));
+    }
+
+    /* ---------- Vistas de proyecto: el color de la tarjeta crece hasta llenar la pantalla ---------- */
+
+    const views = $$('dialog.view');
+    let current = null;
+    let viewAnim = null;
+    let readyTimer = 0;
+
+    const cardFor = (view) => $(`.card[href="#${view.id}"]`);
+    const onScreen = (r) => r.bottom > 0 && r.top < window.innerHeight;
+    const fullClip = 'inset(0px 0px 0px 0px round 0px)';
+
+    // Recorte que deja visible solo el rectángulo de la tarjeta (o un punto central si no está a la vista)
+    function clipFor(view) {
+        const w = view.clientWidth || doc.clientWidth;
+        const hgt = window.innerHeight;
+        const r = cardFor(view)?.getBoundingClientRect();
+        if (!r || !onScreen(r)) return `inset(${hgt * 0.46}px ${w * 0.46}px ${hgt * 0.46}px ${w * 0.46}px round 32px)`;
+        return `inset(${r.top}px ${Math.max(0, w - r.right)}px ${hgt - r.bottom}px ${r.left}px round 32px)`;
+    }
+
+    // Deja la tarjeta a la vista detrás de la vista abierta, para poder volver a ella
+    function revealCard(view) {
+        const card = cardFor(view);
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        if (r.top >= 0 && r.bottom <= window.innerHeight) return;
+        const y = Math.max(0, window.scrollY + r.top - (window.innerHeight - r.height) / 2);
+        if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo({ top: y, behavior: 'instant' });
+    }
+
+    const showContent = (view) => {
+        view.classList.add('is-ready');
+        $$('.line, [data-reveal]', view).forEach((el) => el.classList.add('is-in'));
+        update();
+    };
+
+    function finishClose(view) {
+        clearTimeout(readyTimer);
+        if (viewAnim) { viewAnim.onfinish = null; viewAnim.cancel(); viewAnim = null; }
+        current = null;
+        view.classList.remove('is-ready', 'is-closing');
+        $$('.line, [data-reveal]', view).forEach((el) => el.classList.remove('is-in'));
+        if (view.open) view.close();
+        doc.classList.remove('is-locked');
+        if (lenis) lenis.start();
+        cardFor(view)?.focus({ preventScroll: true });
+    }
+
+    function openView(view, push) {
+        if (current === view && !view.classList.contains('is-closing')) return;
+        if (current) finishClose(current);
+        if (push) {
+            history.scrollRestoration = 'manual';
+            history.pushState({ view: view.id }, '', `#${view.id}`);
+        }
+        current = view;
+        doc.classList.add('is-locked');
+        if (lenis) lenis.stop();
+        view.showModal();
+        view.scrollTop = 0;
+        view.focus({ preventScroll: true });
+
+        const timing = { duration: reduce ? 200 : 680, easing: reduce ? 'ease' : 'cubic-bezier(0.7, 0, 0.2, 1)' };
+        const frames = reduce
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [{ clipPath: clipFor(view), opacity: 0 }, { opacity: 1, offset: 0.16 }, { clipPath: fullClip, opacity: 1 }];
+        viewAnim = view.animate(frames, timing);
+        viewAnim.onfinish = () => { viewAnim = null; revealCard(view); };
+        readyTimer = setTimeout(() => showContent(view), reduce ? 0 : 420);
+    }
+
+    function closeView() {
+        const view = current;
+        if (!view || view.classList.contains('is-closing')) return;
+        clearTimeout(readyTimer);
+        view.classList.add('is-closing');
+        // Si todavía se estaba abriendo, se devuelve desde donde está
+        if (viewAnim) {
+            viewAnim.reverse();
+            viewAnim.onfinish = () => finishClose(view);
+            return;
+        }
+        revealCard(view);
+        const frames = reduce
+            ? [{ opacity: 1 }, { opacity: 0 }]
+            : [{ clipPath: fullClip, opacity: 1 }, { opacity: 1, offset: 0.78 }, { clipPath: clipFor(view), opacity: 0 }];
+        viewAnim = view.animate(frames, {
+            duration: reduce ? 150 : 520,
+            easing: reduce ? 'ease' : 'cubic-bezier(0.7, 0, 0.2, 1)',
+            fill: 'forwards'
+        });
+        viewAnim.onfinish = () => finishClose(view);
+    }
+
+    // Volver pasa por el historial, así el botón "atrás" del celular también cierra el proyecto
+    function requestClose() {
+        if (!current) return;
+        if (history.state?.view === current.id) { history.back(); return; }
+        history.replaceState(null, '', '#trabajo');
+        closeView();
+    }
+
+    const viewFromHash = () => views.find((v) => v.id === location.hash.slice(1));
+
+    window.addEventListener('popstate', () => {
+        const view = viewFromHash();
+        if (view) openView(view, false);
+        else closeView();
+    });
+
+    views.forEach((view) => {
+        $('[data-view-close]', view).addEventListener('click', requestClose);
+        view.addEventListener('cancel', (e) => { e.preventDefault(); requestClose(); });
+        view.addEventListener('close', () => { if (current === view && !view.open) finishClose(view); });
+        view.addEventListener('scroll', onScroll, { passive: true });
+        // Las imágenes se piden al acercarse a la tarjeta, para que ya estén al abrir
+        const warm = () => $$('.split-art img', view).forEach((img) => { img.loading = 'eager'; });
+        cardFor(view)?.addEventListener('pointerenter', warm, { once: true });
+        cardFor(view)?.addEventListener('pointerdown', warm, { once: true });
+    });
+
+    const linked = viewFromHash();
+    if (linked) {
+        history.replaceState(null, '', '#trabajo');
+        openView(linked, true);
     }
 
     /* ---------- Carruseles: botones, arrastre y teclado ---------- */
@@ -241,7 +371,7 @@
                 if (p) new Image().src = p.src;
             });
         };
-        if (instant || reduce.matches) {
+        if (instant || reduce) {
             apply();
         } else {
             lbImg.classList.add('is-swapping');
@@ -262,15 +392,18 @@
 
     function closeLb() {
         if (!dlg.open || dlg.classList.contains('is-closing')) return;
-        if (reduce.matches) { dlg.close(); return; }
+        if (reduce) { dlg.close(); return; }
         dlg.classList.add('is-closing');
         setTimeout(() => dlg.close(), 140);
     }
 
     dlg.addEventListener('close', () => {
         dlg.classList.remove('is-closing');
-        doc.classList.remove('is-locked');
-        if (lenis) lenis.start();
+        // Si el visor se abrió desde un proyecto, la página de fondo sigue quieta
+        if (!current) {
+            doc.classList.remove('is-locked');
+            if (lenis) lenis.start();
+        }
         if (opener) opener.focus({ preventScroll: true });
     });
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeLb(); });
