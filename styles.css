@@ -190,10 +190,10 @@ h3 { font-size: var(--s-h3); }
 .hero-title .line:not(.line--big) { font-size: 0.86em; color: var(--cream); }
 .hero-title .line--big { font-size: 2.35em; line-height: 0.92; color: var(--orange); letter-spacing: -0.065em; white-space: nowrap; }
 .hero-sign {
-    position: relative; z-index: 2; margin: -0.14em 0 0 30%;
+    position: relative; z-index: 2; margin: -0.56em 0 0 33%;
     font-size: clamp(52px, 7.6vw, 136px);
-    /* halo del color del fondo: despega el nombre del naranja sin taparlo */
-    text-shadow: 0 0 0.04em var(--brown), 0 0 0.1em var(--brown), 0 0.02em 0.14em var(--brown);
+    /* el nombre pisa "portfolio": un borde fino del color del fondo lo mantiene legible */
+    text-shadow: 0 0 0.03em var(--brown), 0 0 0.07em var(--brown);
 }
 .hero-sub { margin-top: clamp(8px, 2vh, 24px); max-width: 24em; font-size: var(--s-lead); font-weight: 600; line-height: 1.4; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -645,6 +645,7 @@ html:not(.js) .panel-close { display: none; }
 @media (max-width: 1040px) {
     .hero-body { grid-template-columns: 1fr; gap: 40px; }
     .hero-title { font-size: 8vw; }
+    .hero-sign { font-size: 13vw; }
     .hero-art { width: min(100%, 520px); justify-self: start; }
     .cards { grid-template-columns: repeat(2, 1fr); }
     .split, .split--flip, .split--about { grid-template-columns: 1fr; }
@@ -663,7 +664,7 @@ html:not(.js) .panel-close { display: none; }
     .hero-body { padding-top: 16px; }
     .hero-title { font-size: 10vw; }
     .hero-title .line--big { font-size: 1.9em; }
-    .hero-sign { font-size: 15.5vw; margin-left: 24%; }
+    .hero-sign { font-size: 15.5vw; margin: -0.5em 0 0 24%; }
     .hero-cta .btn { flex: 1 1 100%; }
     .cards { gap: 10px; }
     .card { padding: 8px 8px 68px; }
