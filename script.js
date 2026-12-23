@@ -172,49 +172,96 @@
         Object.keys(map).forEach((id) => spy.observe(document.getElementById(id)));
     }
 
-    /* ---------- Proyectos: el color de la tarjeta baja y despliega la sección ---------- */
+    /* ---------- Proyectos: el color de la tarjeta baja en curva y despliega la sección ---------- */
 
     const drawer = $('[data-drawer]');
     const panels = $$('.panel', drawer);
-    let current = null;
-    let drawerAnim = null;
-    let readyTimer = 0;
-    const EASE = 'cubic-bezier(0.7, 0, 0.2, 1)';
+    const grid = $('.cards');
+    const section = grid.closest('section');
+    let current = null;   // proyecto elegido
+    let shown = null;     // proyecto que se está viendo (puede estar cerrándose)
+    let flow = 0;         // cuánto bajó el color: 0 en la tarjeta, 1 en la sección
+    let tweens = [];
+
+    const SVG = 'http://www.w3.org/2000/svg';
+    const pour = document.createElementNS(SVG, 'svg');
+    pour.setAttribute('class', 'pour');
+    pour.setAttribute('aria-hidden', 'true');
+    const ghost = document.createElementNS(SVG, 'path');  // el color anterior, mientras se va
+    const stream = document.createElementNS(SVG, 'path');
+    pour.append(ghost, stream);
+    section.append(pour);
 
     const cardFor = (panel) => $(`.card[href="#${panel.id}"]`);
-    const itemFor = (panel) => cardFor(panel).closest('li');
+    const colorOf = (panel) => getComputedStyle(panel).backgroundColor;
+    const easeInOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+    function tween(ms, step, done) {
+        let start = null;
+        const t = { id: 0 };
+        const frame = (now) => {
+            if (start === null) start = now;
+            const p = clamp((now - start) / ms, 0, 1);
+            step(easeInOut(p));
+            if (p < 1) t.id = requestAnimationFrame(frame);
+            else if (done) done();
+        };
+        t.id = requestAnimationFrame(frame);
+        tweens.push(t);
+    }
+
+    function stop() {
+        tweens.forEach((t) => cancelAnimationFrame(t.id));
+        tweens = [];
+    }
+
+    // Trazo: baja recto por la columna de la tarjeta y después se abre en curva hasta los dos bordes.
+    // Se mide con offset* para que no lo afecten las animaciones de entrada ni el hover.
+    function shape(panel, p) {
+        const li = cardFor(panel).closest('li');
+        const r = parseFloat(getComputedStyle(cardFor(panel)).borderTopLeftRadius) || 0;
+        const width = section.clientWidth;
+        const left = li.offsetLeft;
+        const right = left + li.offsetWidth;
+        const top = li.offsetTop + li.offsetHeight - r - 12;
+        const neck = grid.offsetTop + grid.offsetHeight;
+        const depth = (section.offsetHeight + 1 - neck) * p;
+        const spread = Math.pow(p, 1.4);
+        const l = left * (1 - spread);
+        const rt = right + (width - right) * spread;
+        const end = neck + depth;
+        const a = neck + depth * 0.68;
+        const b = neck + depth * 0.32;
+        return `M ${left} ${top} H ${right} V ${neck} C ${right} ${a} ${rt} ${b} ${rt} ${end} H ${l} C ${l} ${b} ${left} ${a} ${left} ${neck} Z`;
+    }
+
+    function draw(panel, p) {
+        flow = p;
+        stream.setAttribute('d', shape(panel, p));
+        stream.style.fill = colorOf(panel);
+    }
 
     function scrollPage(y) {
-        if (lenis) { lenis.resize(); lenis.scrollTo(y, { duration: 1.1, easing: (x) => 1 - Math.pow(1 - x, 4) }); }
+        if (lenis) { lenis.resize(); lenis.scrollTo(y, { duration: 1.2, easing: (x) => 1 - Math.pow(1 - x, 4) }); }
         else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     }
 
-    // Deja asomando el pie de las tarjetas, para que se vea de dónde sale el color
+    // Deja a la vista el pie de las tarjetas y toda la curva
     function scrollToDrawer() {
         const top = drawer.getBoundingClientRect().top + window.scrollY;
-        scrollPage(top - (doc.clientWidth < 720 ? 56 : window.innerHeight * 0.14));
-    }
-
-    // Tramo de color entre la tarjeta y la sección. Solo si no hay otra fila de tarjetas en el medio
-    function setStem(panel) {
-        const li = itemFor(panel);
-        const last = $$('.cards li').every((other) => other.offsetTop <= li.offsetTop + 10);
-        const r = parseFloat(getComputedStyle(cardFor(panel)).borderTopLeftRadius) || 0;
-        const gap = drawer.getBoundingClientRect().top - li.getBoundingClientRect().bottom;
-        // El reveal puede tener la tarjeta todavía corrida: se descuenta
-        const shift = parseFloat((getComputedStyle(li).translate.split(' ')[1]) || 0) || 0;
-        li.style.setProperty('--stem', last ? `${Math.ceil(gap + shift + r + 13)}px` : '0px');
+        const gap = section.offsetHeight - (grid.offsetTop + grid.offsetHeight);
+        scrollPage(top - Math.min(window.innerHeight * 0.32, gap + (doc.clientWidth < 720 ? 60 : 110)));
     }
 
     function mark(panel, open) {
-        itemFor(panel).classList.toggle('is-open', open);
+        cardFor(panel).closest('li').classList.toggle('is-open', open);
         cardFor(panel).setAttribute('aria-expanded', String(open));
     }
 
     function reset(panel) {
         panel.classList.remove('is-open', 'is-ready');
+        panel.style.clipPath = '';
         $$('.line, [data-reveal]', panel).forEach((el) => el.classList.remove('is-in'));
-        mark(panel, false);
     }
 
     const showContent = (panel) => {
@@ -224,73 +271,84 @@
     };
 
     function settle() {
-        drawer.style.background = '';
+        drawer.style.height = '';
+        drawer.style.background = shown ? colorOf(shown) : '';
+        if (shown) shown.style.clipPath = '';
         if (lenis) lenis.resize();
         update();
     }
 
-    function openPanel(panel) {
-        const from = drawer.getBoundingClientRect().height;
-        clearTimeout(readyTimer);
-        if (drawerAnim) { drawerAnim.cancel(); drawerAnim = null; }
-        // Al cambiar de proyecto, el color nuevo entra por encima del anterior
-        if (current) {
-            drawer.style.background = getComputedStyle(current).backgroundColor;
-            reset(current);
+    // La sección baja debajo de la curva; si había otra, el color nuevo la va cubriendo
+    function unfold(panel) {
+        const from = drawer.offsetHeight;
+        if (shown && shown !== panel) {
+            drawer.style.background = colorOf(shown);
+            reset(shown);
         }
-        current = panel;
+        shown = panel;
+        drawer.style.height = `${from}px`;
         panel.classList.add('is-open');
         drawer.classList.add('is-open');
-        setStem(panel);
+        const to = panel.offsetHeight;
+        let ready = false;
+        tween(reduce ? 1 : 700, (p) => {
+            drawer.style.height = `${from + (to - from) * p}px`;
+            if (from) panel.style.clipPath = `inset(0 0 ${(to * (1 - p)).toFixed(1)}px 0)`;
+            if (!ready && (p > 0.25 || reduce)) { ready = true; showContent(panel); }
+        }, settle);
+    }
+
+    function openPanel(panel) {
+        stop();
+        const previous = current || shown;
+        if (previous && previous !== panel) {
+            mark(previous, false);
+            ghost.setAttribute('d', stream.getAttribute('d') || '');
+            ghost.style.fill = colorOf(previous);
+            if (!reduce) ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'forwards' });
+            else ghost.removeAttribute('d');
+        }
+        const start = previous === panel ? flow : 0;
+        current = panel;
         mark(panel, true);
         history.replaceState(null, '', `#${panel.id}`);
-
-        if (reduce) {
-            showContent(panel);
-            settle();
-            scrollToDrawer();
-            return;
-        }
-
-        const to = panel.offsetHeight;
-        const card = cardFor(panel).getBoundingClientRect();
-        const box = drawer.getBoundingClientRect();
-        const radius = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0;
-        const timing = { duration: 750, delay: from ? 0 : 180, easing: EASE, fill: 'backwards' };
-        // El color nace con el ancho de la tarjeta y se abre hacia los costados mientras baja
-        panel.animate([
-            { clipPath: `inset(0px ${box.right - card.right}px 0px ${card.left - box.left}px round 0px)` },
-            { clipPath: `inset(0px 0px 0px 0px round ${radius}px ${radius}px 0px 0px)` }
-        ], timing);
-        drawerAnim = drawer.animate([{ height: `${from}px` }, { height: `${to}px` }], timing);
-        drawerAnim.onfinish = () => { drawerAnim = null; settle(); };
-        readyTimer = setTimeout(() => showContent(panel), timing.delay + 420);
+        draw(panel, reduce ? 1 : start);
         scrollToDrawer();
+
+        if (reduce) { unfold(panel); return; }
+        tween(520, (p) => draw(panel, start + (1 - start) * p), () => unfold(panel));
     }
 
     function closePanel() {
         const panel = current;
         if (!panel) return;
         const card = cardFor(panel);
-        const from = drawer.getBoundingClientRect().height;
-        clearTimeout(readyTimer);
-        if (drawerAnim) { drawerAnim.cancel(); drawerAnim = null; }
+        const li = card.closest('li');
+        stop();
         current = null;
         mark(panel, false);
         history.replaceState(null, '', '#trabajo');
 
         const done = () => {
-            reset(panel);
+            if (shown) reset(shown);
+            shown = null;
+            flow = 0;
+            stream.removeAttribute('d');
+            ghost.removeAttribute('d');
             drawer.classList.remove('is-open');
-            if (drawerAnim) { drawerAnim.cancel(); drawerAnim = null; }
             settle();
         };
-        const r = card.getBoundingClientRect();
+        const r = li.getBoundingClientRect();
         scrollPage(Math.max(0, window.scrollY + r.top - Math.max(72, (window.innerHeight - r.height) / 2)));
         card.focus({ preventScroll: true });
         if (reduce) { done(); return; }
-        drawerAnim = drawer.animate([{ height: `${from}px` }, { height: '0px' }], { duration: 560, easing: EASE, fill: 'forwards' });
-        drawerAnim.onfinish = done;
+
+        const from = drawer.offsetHeight;
+        const reached = flow;
+        const retract = () => tween(360, (p) => draw(panel, reached * (1 - p)), done);
+        if (!from) { retract(); return; }
+        drawer.style.height = `${from}px`;
+        tween(480, (p) => { drawer.style.height = `${from * (1 - p)}px`; }, retract);
     }
 
     // Tocar de nuevo la tarjeta abierta la cierra; desde el menú solo lleva hasta ella
@@ -314,7 +372,12 @@
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && current && !dlg.open && !menu.classList.contains('is-open')) closePanel();
     });
-    window.addEventListener('resize', () => { if (current) setStem(current); });
+    // Si cambia el tamaño de las tarjetas, la curva se vuelve a calzar
+    if ('ResizeObserver' in window) {
+        const refit = new ResizeObserver(() => { if (current && flow === 1) draw(current, 1); });
+        refit.observe(section);
+        refit.observe(grid);
+    }
 
     const linked = panels.find((p) => p.id === location.hash.slice(1));
     if (linked) window.addEventListener('load', () => openPanel(linked), { once: true });

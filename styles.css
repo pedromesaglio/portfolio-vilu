@@ -272,8 +272,8 @@ h3 { font-size: var(--s-h3); }
 
 /* ---------- El proyecto elegido se despliega debajo de las tarjetas ---------- */
 
-.drawer { position: relative; margin-top: -1px; overflow: clip; background: var(--white); }
-.panel { position: relative; overflow-x: clip; border-radius: var(--sheet) var(--sheet) 0 0; }
+.drawer { position: relative; margin-top: -1px; overflow: clip; }
+.panel { position: relative; overflow-x: clip; }
 .panel:focus, .panel:focus-visible { outline: none; }
 .js .panel:not(.is-open) { display: none; }
 .panel-close { position: absolute; top: clamp(18px, 2.4vw, 32px); right: var(--m); z-index: 5; }
@@ -290,18 +290,9 @@ h3 { font-size: var(--s-h3); }
     .sheet--brown .btn--line:hover { background: var(--butter); border-color: var(--butter); color: var(--brown); }
 }
 
-/* El color de la tarjeta elegida baja hasta el proyecto */
-.cards li { position: relative; isolation: isolate; }
-.cards li:nth-child(1) { --c: var(--butter); }
-.cards li:nth-child(2) { --c: var(--tint); }
-.cards li:nth-child(3) { --c: var(--orange); }
-.cards li:nth-child(4) { --c: var(--brown); }
-.cards li::after {
-    content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(100% - var(--r) - 12px);
-    height: var(--stem, 0px); background: var(--c); pointer-events: none;
-    transform: scaleY(0); transform-origin: top; transition: transform 0.3s var(--ease-out);
-}
-.cards li.is-open::after { transform: scaleY(1); }
+/* El color de la tarjeta elegida baja en curva hasta los bordes (el trazo lo arma script.js) */
+.index { isolation: isolate; }
+.pour { position: absolute; top: 0; left: 0; z-index: -1; width: 100%; height: calc(100% + 1px); overflow: hidden; pointer-events: none; }
 .cards li.is-open .card, .cards li.is-open .card:hover { transform: none; }
 .cards li.is-open .card-go, .cards li.is-open .card:hover .card-go { transform: rotate(90deg); }
 
