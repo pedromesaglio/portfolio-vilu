@@ -401,6 +401,56 @@
     const linked = panels.find((p) => p.id === location.hash.slice(1));
     if (linked) window.addEventListener('load', () => openPanel(linked), { once: true });
 
+    /* ---------- Celular con el Instagram: perfil, grilla y publicaciones en un solo recorrido ---------- */
+
+    $$('[data-phone]').forEach((phone) => {
+        const scroller = $('.ig-scroll', phone);
+        const feed = $('.ig-feed', phone);
+        const back = $('.ig-back', phone);
+        const title = $('.ig-title', phone);
+        const cells = $$('.ig-cell', phone);
+        const avatar = $('.ig-avatar', phone);
+        const go = (top) => scroller.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+
+        cells.forEach((cell) => {
+            const li = document.createElement('li');
+            const who = document.createElement('p');
+            const face = new Image();
+            face.src = avatar.getAttribute('src');
+            face.alt = '';
+            who.className = 'ig-who';
+            who.append(face, 'secretaria.ar');
+            li.append(who, $('img', cell).cloneNode());
+            feed.append(li);
+            cell.addEventListener('click', () => go(li.offsetTop));
+        });
+
+        // Al llegar a las publicaciones aparece la flecha para volver al perfil
+        scroller.addEventListener('scroll', () => {
+            const inFeed = scroller.scrollTop > feed.offsetTop - 80;
+            back.hidden = !inFeed;
+            title.textContent = inFeed ? 'Publicaciones' : 'secretaria.ar';
+        }, { passive: true });
+        back.addEventListener('click', () => { go(0); scroller.focus({ preventScroll: true }); });
+
+        // Con mouse también se puede arrastrar, como con el dedo
+        let drag = null;
+        let moved = false;
+        scroller.addEventListener('pointerdown', (e) => {
+            moved = false;
+            if (e.pointerType === 'mouse' && e.button === 0) drag = { y: e.clientY, top: scroller.scrollTop };
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (!drag) return;
+            const dy = e.clientY - drag.y;
+            if (Math.abs(dy) > 5) { moved = true; scroller.classList.add('is-dragging'); }
+            if (moved) scroller.scrollTop = drag.top - dy;
+        });
+        window.addEventListener('pointerup', () => { drag = null; scroller.classList.remove('is-dragging'); });
+        scroller.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+        scroller.addEventListener('dragstart', (e) => e.preventDefault());
+    });
+
     /* ---------- Carruseles: botones, arrastre y teclado ---------- */
 
     $$('.deck').forEach((deck) => {
