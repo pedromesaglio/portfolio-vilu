@@ -53,7 +53,7 @@
     });
 
     // Lo que está dentro de un proyecto entra cuando se despliega, no al scrollear
-    const reveals = $$('[data-reveal], .sheet .line, .foot-mark').filter((el) => !el.closest('.panel'));
+    const reveals = $$('[data-reveal], .sheet .line').filter((el) => !el.closest('.panel'));
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
