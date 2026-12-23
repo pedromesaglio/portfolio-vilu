@@ -477,10 +477,9 @@
         const full = $('.mag-full', mag);
         const total = Number(mag.dataset.pages);
         const narrow = window.matchMedia('(max-width: 700px)');
-        // secciones por doble página: 1, 2-3, 4-5...
-        const sections = ['portada', 'presentación', 'apertura', 'índice', 'acerca del proyecto', 'concepto de marca', 'variables de marca',
-            'paleta y tipografías', 'papelería', 'merch', 'uniforme', 'señalética', 'revista Rincón', 'folleto y desplegable',
-            'app y web', 'Instagram', 'campaña publicitaria', 'contratapa'];
+        // "página donde empieza:nombre", separadas por |
+        const sections = mag.dataset.sections.split('|').map((s) => { const [from, name] = s.split(':'); return [Number(from), name]; });
+        const nameOf = (page) => sections.filter(([from]) => from <= page).pop()[1];
         let single = narrow.matches;
         let leaves = [];
         let at = 0;
@@ -491,7 +490,7 @@
             if (page >= 1 && page <= total) {
                 const img = new Image();
                 img.dataset.src = mag.dataset.src + String(page).padStart(2, '0') + '.webp';
-                img.alt = 'Página ' + page + ': ' + sections[Math.floor(page / 2)];
+                img.alt = 'Página ' + page + ': ' + nameOf(page);
                 img.decoding = 'async';
                 el.append(img);
             }
@@ -519,7 +518,8 @@
             range.value = at;
             const first = single ? at + 1 : Math.max(1, at * 2);
             const pages = single || at === 0 ? String(first) : first + '–' + (first + 1);
-            where.textContent = sections[Math.floor(first / 2)] + ' · ' + pages + ' / ' + total;
+            const names = [...new Set(pages.split('–').map((p) => nameOf(Number(p))))];
+            where.textContent = names.join(' y ') + ' · ' + pages + ' / ' + total;
         };
 
         const build = () => {

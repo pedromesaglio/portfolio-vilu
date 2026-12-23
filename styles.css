@@ -371,11 +371,11 @@ html:not(.js) .panel-close { display: none; }
     .ig { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Brandbook de Salamanca como revista */
-.mag { margin-top: clamp(80px, 9vw, 150px); }
+/* Revistas para hojear: --page es el ancho sobre el alto de una hoja */
+.mag { --page: 1.4142; margin-top: clamp(80px, 9vw, 150px); }
 .mag-stage { display: flex; justify-content: center; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
 .mag-stage:focus-visible { outline: 3px solid var(--brown-deep); outline-offset: 8px; }
-.mag-book { position: relative; width: min(100%, calc((100svh - 230px) * 2.828)); min-width: min(100%, 640px); aspect-ratio: 2.828 / 1; perspective: 2800px; transition: transform 0.7s var(--ease-in-out); }
+.mag-book { position: relative; width: min(100%, calc((100svh - 230px) * var(--page) * 2)); min-width: min(100%, 640px); aspect-ratio: calc(var(--page) * 2); perspective: 2800px; transition: transform 0.7s var(--ease-io); }
 .mag-book > img { display: block; width: 50%; margin: 0 auto; }
 .mag-book.at-cover { transform: translateX(-25%); }
 .mag-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.2, 1); }
@@ -393,8 +393,14 @@ html:not(.js) .panel-close { display: none; }
 .mag-full[hidden] { display: none; }
 .mag:fullscreen { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 24px clamp(16px, 4vw, 56px); background: var(--orange); overflow: auto; }
 .mag:fullscreen .deck-head { margin-bottom: 20px; }
+/* museo: hojas verticales sobre el fondo marrón */
+#mnba .mag { --page: 0.707; }
+#mnba .mag-face { background: var(--white); }
+#mnba .mag-stage:focus-visible { outline-color: var(--butter); }
+#mnba .mag-range { accent-color: var(--butter); }
+#mnba .mag:fullscreen { background: var(--brown); }
 /* en el celular, de a una página */
-.mag.is-single .mag-book { width: 100%; min-width: 0; aspect-ratio: 1400 / 990; }
+.mag.is-single .mag-book { width: min(100%, calc((100svh - 220px) * var(--page))); min-width: 0; aspect-ratio: var(--page); }
 .mag.is-single .mag-leaf { left: 0; width: 100%; }
 .mag.is-single .mag-leaf { transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.2, 1), opacity 0.25s ease 0.4s; }
 .mag.is-single .mag-leaf.is-turned { opacity: 0; pointer-events: none; }
