@@ -372,7 +372,19 @@ html:not(.js) .panel-close { display: none; }
 }
 
 /* SecretarIA: la web grande arriba, la mascota al costado y la imagen apaisada cruzando por debajo */
-#salamanca .art--a { aspect-ratio: 1600 / 1133; border: 8px solid var(--white); }
+#salamanca .art--a { left: -22%; aspect-ratio: 1600 / 1133; border: 8px solid var(--white); }   /* corrida para que se vea la puerta entera */
+#salamanca .art--b { right: -3%; width: 62%; }
+@media (max-width: 1480px) {
+    #salamanca .art--a { left: -13%; }
+    #salamanca .art--b { right: -4%; width: 58%; top: 40%; }
+}
+@media (max-width: 1220px) {
+    #salamanca .art--a { left: -5%; width: 74%; }
+    #salamanca .art--b { top: 43%; width: 56%; }
+}
+@media (max-width: 1040px) {
+    #salamanca .art--a { left: 0; }
+}
 #salamanca .art--c { aspect-ratio: 1754 / 1106; width: 60%; }
 #secretaria .split-art { aspect-ratio: 1 / 1.14; }   /* más alto: así la mascota queda entera arriba de la apaisada */
 #secretaria .art--a { left: -20%; width: 94%; aspect-ratio: 1754 / 1096; rotate: -3deg; border: 8px solid var(--white); }   /* corrida para que la mascota la tape menos */
