@@ -57,6 +57,14 @@ vercel env add DATABASE_URL
 - Cuando te pregunte el valor, pega el **Connection String** de Neon
 - Selecciona: `Production`, `Preview`, `Development` (todos)
 
+Repite con el token de administrador (sin él, las rutas de lectura y borrado responden 503):
+
+```bash
+vercel env add ADMIN_TOKEN
+```
+
+Usa un valor largo y aleatorio, por ejemplo el que genera `openssl rand -hex 32`.
+
 ### Paso 6: Deploy a Producción
 
 ```bash
@@ -133,6 +141,7 @@ Si quieres usar un dominio propio como `violetapia.com`:
 
 Tu proyecto usa:
 - `DATABASE_URL` - Conexión a Neon PostgreSQL (requerido en producción)
+- `ADMIN_TOKEN` - Clave para leer y borrar mensajes y testimonios (sin ella esas rutas quedan cerradas)
 - `PORT` - Puerto del servidor (opcional, Vercel lo maneja automáticamente)
 
 ---

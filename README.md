@@ -53,6 +53,14 @@ El portfolio estará disponible en: **http://localhost:3000**
 
 ## 📡 API Endpoints
 
+Solo `POST /api/contact` (el formulario del sitio) y `GET /api/health` son públicos. El resto exige la variable de entorno `ADMIN_TOKEN`, enviada en el header `Authorization: Bearer <token>` o `x-admin-token`. Sin token responde 401; si `ADMIN_TOKEN` no está configurada, 503.
+
+```bash
+curl -H "Authorization: Bearer $ADMIN_TOKEN" http://localhost:3000/api/contact
+```
+
+Para probarlo: `npm test`.
+
 ### Testimonios
 
 - `GET /api/testimonials` - Obtener todos los testimonios
