@@ -329,16 +329,19 @@ html:not(.js) .panel-close { display: none; }
 #h-mnba img { width: min(100%, 32rem); }
 /* SecretarIA: la web grande arriba, la mascota al costado y la imagen apaisada cruzando por debajo */
 #secretaria .split-art { aspect-ratio: 1 / 1.14; }   /* más alto: así la mascota queda entera arriba de la apaisada */
-#secretaria .art--a { width: 94%; aspect-ratio: 1754 / 1096; rotate: -3deg; }
+#secretaria .art--a { left: -20%; width: 94%; aspect-ratio: 1754 / 1096; rotate: -3deg; }   /* corrida para que la mascota la tape menos */
 #secretaria .art--b { top: 29%; width: 56%; }
 #secretaria .art--c { left: auto; right: 20%; bottom: 0; width: 128%; aspect-ratio: 3 / 1; }
 @media (max-width: 1480px) {
+    #secretaria .art--a { left: -11%; }
     #secretaria .art--c { right: 10%; width: 122%; }
 }
 @media (max-width: 1220px) {
+    #secretaria .art--a { left: -4%; }
     #secretaria .art--c { right: 2%; width: 108%; }
 }
 @media (max-width: 1040px) {
+    #secretaria .art--a { left: 0; }
     #secretaria .art--c { right: 0; width: 100%; }
 }
 
