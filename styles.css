@@ -14,7 +14,7 @@
     --tint: #F7F5F2;
 
     --f: "Montserrat", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-    --f-sign: "Mrs Saint Delafield", "Snell Roundhand", cursive;
+    --f-sign: "Alex Brush", "Snell Roundhand", cursive;
 
     --s-small: 13px;
     --s-ui: 15px;
@@ -191,7 +191,7 @@ h3 { font-size: var(--s-h3); }
 .hero-title .line--big { font-size: 2.35em; line-height: 0.92; color: var(--orange); letter-spacing: -0.065em; white-space: nowrap; }
 .hero-sign {
     position: relative; z-index: 2; margin: -0.14em 0 0 30%;
-    font-size: clamp(64px, 9vw, 160px);
+    font-size: clamp(52px, 7.6vw, 136px);
     /* halo del color del fondo: despega el nombre del naranja sin taparlo */
     text-shadow: 0 0 0.04em var(--brown), 0 0 0.1em var(--brown), 0 0.02em 0.14em var(--brown);
 }
@@ -663,7 +663,7 @@ html:not(.js) .panel-close { display: none; }
     .hero-body { padding-top: 16px; }
     .hero-title { font-size: 10vw; }
     .hero-title .line--big { font-size: 1.9em; }
-    .hero-sign { font-size: 20vw; margin-left: 32%; }
+    .hero-sign { font-size: 15.5vw; margin-left: 24%; }
     .hero-cta .btn { flex: 1 1 100%; }
     .cards { gap: 10px; }
     .card { padding: 8px 8px 68px; }
@@ -674,7 +674,7 @@ html:not(.js) .panel-close { display: none; }
     .bubble { left: -10px; }
     .fields { grid-template-columns: 1fr; }
     .row-link { font-size: 5.8vw; }
-    .foot-sign { position: static; margin: 10px 0 -12px; font-size: 22vw; }
+    .foot-sign { position: static; margin: 10px 0 -12px; font-size: 20vw; }
     .foot-mark { height: 24svh; min-height: 150px; }
     .mk { font-size: 14vw; border-radius: 12px 12px 0 0; }
     .lb-stage { inset: 68px 8px 84px; }
