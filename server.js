@@ -5,6 +5,7 @@ const path = require('path');
 require('dotenv').config();
 
 const { testimonials, contactMessages } = require('./database');
+const { requireAdmin } = require('./auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,8 +15,11 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-// Servir archivos estáticos (HTML, CSS, JS, imágenes)
-app.use(express.static(path.join(__dirname)));
+// Solo los archivos públicos: servir la raíz entera expondría portfolio.db y el código
+app.use('/images', express.static(path.join(__dirname, 'images')));
+['styles.css', 'script.js', 'index.html'].forEach((file) => {
+    app.get(`/${file}`, (req, res) => res.sendFile(path.join(__dirname, file)));
+});
 
 // Ruta principal
 app.get('/', (req, res) => {
@@ -27,7 +31,7 @@ app.get('/', (req, res) => {
 // ============================================
 
 // Obtener todos los testimonios aprobados
-app.get('/api/testimonials', (req, res) => {
+app.get('/api/testimonials', requireAdmin, (req, res) => {
     testimonials.getAll((err, rows) => {
         if (err) {
             console.error('Error al obtener testimonios:', err);
@@ -44,7 +48,7 @@ app.get('/api/testimonials', (req, res) => {
 });
 
 // Obtener un testimonio por ID
-app.get('/api/testimonials/:id', (req, res) => {
+app.get('/api/testimonials/:id', requireAdmin, (req, res) => {
     const id = req.params.id;
     testimonials.getById(id, (err, row) => {
         if (err) {
@@ -67,7 +71,7 @@ app.get('/api/testimonials/:id', (req, res) => {
 });
 
 // Crear un nuevo testimonio
-app.post('/api/testimonials', (req, res) => {
+app.post('/api/testimonials', requireAdmin, (req, res) => {
     const { name, position, message, rating } = req.body;
 
     // Validación
@@ -103,7 +107,7 @@ app.post('/api/testimonials', (req, res) => {
 });
 
 // Eliminar un testimonio
-app.delete('/api/testimonials/:id', (req, res) => {
+app.delete('/api/testimonials/:id', requireAdmin, (req, res) => {
     const id = req.params.id;
     testimonials.delete(id, (err) => {
         if (err) {
@@ -125,7 +129,7 @@ app.delete('/api/testimonials/:id', (req, res) => {
 // ============================================
 
 // Obtener todos los mensajes de contacto
-app.get('/api/contact', (req, res) => {
+app.get('/api/contact', requireAdmin, (req, res) => {
     contactMessages.getAll((err, rows) => {
         if (err) {
             console.error('Error al obtener mensajes:', err);
@@ -142,7 +146,7 @@ app.get('/api/contact', (req, res) => {
 });
 
 // Obtener un mensaje por ID
-app.get('/api/contact/:id', (req, res) => {
+app.get('/api/contact/:id', requireAdmin, (req, res) => {
     const id = req.params.id;
     contactMessages.getById(id, (err, row) => {
         if (err) {
@@ -203,7 +207,7 @@ app.post('/api/contact', (req, res) => {
 });
 
 // Marcar mensaje como leído
-app.patch('/api/contact/:id/read', (req, res) => {
+app.patch('/api/contact/:id/read', requireAdmin, (req, res) => {
     const id = req.params.id;
     contactMessages.markAsRead(id, (err) => {
         if (err) {
@@ -221,7 +225,7 @@ app.patch('/api/contact/:id/read', (req, res) => {
 });
 
 // Eliminar un mensaje
-app.delete('/api/contact/:id', (req, res) => {
+app.delete('/api/contact/:id', requireAdmin, (req, res) => {
     const id = req.params.id;
     contactMessages.delete(id, (err) => {
         if (err) {
@@ -265,7 +269,7 @@ app.use('/api/*', (req, res) => {
 // INICIAR SERVIDOR
 // ============================================
 
-app.listen(PORT, () => {
+if (require.main === module) app.listen(PORT, () => {
     console.log('\n🚀 =========================================');
     console.log(`   Servidor corriendo en http://localhost:${PORT}`);
     console.log('   =========================================\n');
