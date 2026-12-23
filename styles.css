@@ -387,7 +387,7 @@ html:not(.js) .panel-close { display: none; }
 .mag-face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(36, 16, 9, 0.2), rgba(36, 16, 9, 0) 8%); }
 .mag-face--back { transform: rotateY(180deg); }
 .mag-face--back::after { background: linear-gradient(270deg, rgba(36, 16, 9, 0.2), rgba(36, 16, 9, 0) 8%); }
-.mag-foot { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) auto; align-items: center; gap: 24px; margin-top: 28px; }
+.mag-foot { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr) auto; align-items: center; gap: 24px; margin-top: 28px; }
 .mag-where { margin: 0; font-weight: 700; font-size: var(--s-small); font-variant-numeric: tabular-nums; }
 .mag-range { width: 100%; accent-color: var(--brown-deep); cursor: pointer; }
 .mag-full[hidden] { display: none; }
@@ -425,10 +425,10 @@ html:not(.js) .panel-close { display: none; }
     #salamanca .art--a { left: 0; }
 }
 #salamanca .art--c { aspect-ratio: 1754 / 1106; width: 60%; }
-/* Museo: el mockup de la plaza adelante, con el recorrido y las plantas detrás */
+/* Museo: el mockup de la plaza adelante, con el recorrido y la fachada detrás */
 #mnba .art--a { left: -3%; top: 11%; width: 48%; aspect-ratio: 700 / 1138; rotate: -3deg; border: 8px solid var(--white); z-index: 3; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.42); }
 #mnba .art--b { right: 0; top: 0; width: 56%; aspect-ratio: 830 / 582; rotate: 2.5deg; border: 8px solid var(--white); }
-#mnba .art--c { left: auto; right: 0; bottom: 0; width: 53%; aspect-ratio: 818 / 970; rotate: 3deg; border: 8px solid var(--white); }
+#mnba .art--c { left: auto; right: 0; bottom: 0; width: 53%; aspect-ratio: 900 / 1032; rotate: 3deg; border: 8px solid var(--white); }
 #secretaria .split-art { aspect-ratio: 1 / 1.14; }   /* más alto: así la mascota queda entera arriba de la apaisada */
 #secretaria .art--a { left: -20%; width: 94%; aspect-ratio: 1754 / 1096; rotate: -3deg; border: 8px solid var(--white); }   /* corrida para que la mascota la tape menos */
 #secretaria .art--b { top: 29%; width: 56%; }
