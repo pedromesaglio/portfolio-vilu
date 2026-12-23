@@ -420,7 +420,22 @@
             face.alt = '';
             who.className = 'ig-who';
             who.append(face, 'secretaria.ar');
-            li.append(who, $('img', cell).cloneNode());
+            const img = $('img', cell).cloneNode();
+            if (cell.dataset.reel) {
+                // los reels no se reproducen acá: la portada lleva al original
+                const link = document.createElement('a');
+                const tag = document.createElement('span');
+                link.className = 'ig-reel';
+                link.href = cell.dataset.reel;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.draggable = false;
+                tag.textContent = 'Ver el reel en Instagram';
+                link.append(img, tag);
+                li.append(who, link);
+            } else {
+                li.append(who, img);
+            }
             feed.append(li);
             cell.addEventListener('click', () => go(li.offsetTop));
         });
